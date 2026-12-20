@@ -1,0 +1,53 @@
+# chiral-stripe-drive-symmetry
+
+Code for Paper I of the chiral-stripe series: **drive symmetry and topological-charge
+selection rules for the stripe phase of a two-dimensional chiral magnet**
+(target journal: Physical Review B).
+
+## Question
+
+For a 2D magnet with exchange and interfacial DMI, how does the space-time symmetry left
+by a uniform drive (its polarisation, bias and in-plane direction) decide
+(a) whether a net skyrmion number can be generated and
+(b) in which direction dislocations of the stripe pattern move?
+
+With Gilbert damping, time reversal is not a symmetry of the dynamics; only mirrors,
+combined rotations and time translations remain. The selection rules follow from these.
+
+## Model and conventions
+
+See the docstring of `src/stripe_drive/llg.py`. Square lattice, periodic boundaries,
+exchange `J`, interfacial DMI `D`, uniform field `h(t)`, damping `alpha`.
+The helix wave number on the lattice satisfies `tan(q a) = D / J`.
+
+## Layout
+
+| Path | Content |
+| --- | --- |
+| `src/stripe_drive/` | model, integrator, group elements, skyrmion number |
+| `tests/` | unit tests; exact small-system checks that every later run must reproduce |
+| `scripts/` | run scripts (one per data set) |
+| `data/` | outputs (CSV/NPZ) with seeds, parameters and commit hash |
+| `figures/` | one script per figure, reading only `data/` |
+| `manuscript/` | LaTeX (REVTeX) |
+| `docs/work_spec.md` | work specification for the next calculations |
+
+## Run
+
+```
+pip install -e . pytest
+pytest -q
+```
+
+## Status
+
+| Check | Prediction | Result |
+| --- | --- | --- |
+| Group elements map solutions to solutions (`tests/test_symmetry.py`) | sigma_x, sigma_y, C2, C4 and sigma_x*T_half (h_z cos wt) are symmetries; spin inversion, spin-only rotation and an unshifted mirror are not | passes: difference < 1e-10 for symmetries, of order 1 for the controls |
+| Q under the elements | mirrors flip Q, rotations keep it | passes on a smooth skyrmion state |
+| Period-averaged Q for four drives | see `docs/work_spec.md`, Task A | not yet run |
+| Dislocation velocity sign structure | see `docs/work_spec.md`, Task B | not yet run |
+
+## License
+
+MIT.
