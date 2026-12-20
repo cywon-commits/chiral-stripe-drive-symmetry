@@ -45,7 +45,7 @@ pytest -q
 | --- | --- | --- |
 | Group elements map solutions to solutions (`tests/test_symmetry.py`) | sigma_x, sigma_y, C2, C4 and sigma_x*T_half (h_z cos wt) are symmetries; spin inversion, spin-only rotation and an unshifted mirror are not | passes: difference < 1e-10 for symmetries, of order 1 for the controls |
 | Q under the elements | mirrors flip Q, rotations keep it | passes on a smooth skyrmion state |
-| Period-averaged Q for four drives | see `docs/work_spec.md`, Task A | not yet run |
+| Period-averaged Q, reduced Task A (`scripts/run_taskA_reduced.py`, `data/taskA_reduced.csv`, `data/taskA_bias_partner.csv`; N = 64, lambda0 = 16, 12 seeds) | linear drives: <Q> = 0; bias and circular drives: sign set by bias / handedness | random start: linear z, x, y give <Q> consistent with 0; +Hz bias -11.3(4) and its mirror partner +11.4(6); circular +5.7(3) / -6.0(4). Stripe start: Q stays 0 except for strong linear z (fluctuating, mean 0) and circular (+0.5(1) / -0.4(1)) |
 | Dislocation velocity sign structure | see `docs/work_spec.md`, Task B | not yet run |
 
 ## License

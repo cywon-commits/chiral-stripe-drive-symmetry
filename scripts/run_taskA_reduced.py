@@ -27,6 +27,8 @@ DRIVES = {
     "linear y 0.10": ((0, 0, 0), (0, 0.10, 0), (0, 0, 0)),
     "bias +Hz":      ((0, 0, 0.06), (0, 0, 0.06), (0, 0, 0)),
     "bias -Hz":      ((0, 0, -0.06), (0, 0, 0.06), (0, 0, 0)),
+    # exact mirror partner of "bias +Hz": bias and AC part both reversed (half-period shift)
+    "bias -Hz -cos": ((0, 0, -0.06), (0, 0, -0.06), (0, 0, 0)),
     "circular +":    ((0, 0, 0), (0.10, 0, 0), (0, 0.10, 0)),
     "circular -":    ((0, 0, 0), (0.10, 0, 0), (0, -0.10, 0)),
 }
