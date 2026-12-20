@@ -8,8 +8,8 @@ Evidence grades used below: [proved], [checked numerically], [conjecture].
 * Units: J = 1, lattice constant a = 1, time in units of 1/J.
 * Stripe period lambda0 = 16: D = tan(2 pi / 16) = 0.41421 (lattice helix condition tan q = D/J).
   Repeat key runs at lambda0 = 8 and 32 to expose lattice discreteness.
-* Initial stripe state (q along x): m = (sin(q x + phi0), 0, cos(q x + phi0)) for D > 0
-  (check that it is the energy minimum with the sign convention of the code; this is unit test U2).
+* Initial stripe state (q along x) for D > 0 with the sign convention of the code:
+  m = (-sin(q x + phi0), 0, cos(q x + phi0)), DMI energy -D sin q per x bond (unit test U2).
 * Damping alpha = 0.1 unless stated. RK4, dt = 0.02; halve dt once per task to confirm.
 * Record for every run: parameters, seed, git commit hash.
 
@@ -36,7 +36,9 @@ Runs:
 
 * N = 64 and 128; initial state = aligned stripes plus Gaussian noise of amplitude 1e-3
   (the exact stripe state is G-symmetric and stays so; noise is required to test selection).
-* Seeds: 16 per parameter point, plus the sigma_x image of each seed (exact pair test).
+* Seeds: 16 per parameter point. The sigma_x image of a seed tracks its partner exactly only for
+  short times: in a chaotic regime round-off differences between the two runs are amplified, so the
+  mirror relation is tested exactly at short times (U3) and statistically at long times.
 * Scan: w in {0.25, 0.5, 1, 2} x w_Q with w_Q = sqrt(2) D^2 / (2 J) the uniform-mode
   frequency in these units (to be confirmed by a ring-down in U4); amplitude 6 values
   from 0.02 to 0.6; bias H_z in {0, +/-0.05, +/-0.1}.
@@ -46,8 +48,7 @@ Runs:
 Output: `data/taskA.csv` with columns
 drive, w, h0, Hz, handedness, N, lambda0, seed, mirrored, Q_mean, Q_std, max_angle.
 
-Pass criteria: mirror pairs give opposite <Q> to 1e-6 (A1-A3 exact statements);
-ensemble mean of <Q> consistent with zero for linear drives; nonzero with the predicted
+Pass criteria: mirror pairs give opposite Q at short times (U3); ensemble mean of <Q> consistent with zero for linear drives; nonzero with the predicted
 sign reversals for bias and circular drives.
 
 ## Task B: sign structure of the dislocation velocity under an in-plane field
