@@ -71,3 +71,9 @@ MIT.
 - Stripes along the lattice diagonal (wavelength 22.6, D = 0.2813) are the stable orientation: with no field every modulation along the stripes decays to round-off (`data/diag_floquet.csv`). Production runs should use this geometry (`init = 4`, `CSDS_DIAG`).
 - Static in-plane field at angle psi from q: the stripe state stops existing at h_fold(psi), with a minimum of 0.72 H_D (lam0 = 16) and 0.74 H_D (lam0 = 32) near psi = 40 deg; h_fold reaches h_sat at psi = 90 deg and exceeds 1 H_D near psi = 0 (`data/stripe_fold_field_lam*.csv`).
 - Circular drive, diagonal stripes: Q appears between 0.8 and 0.9 H_D (w = 0.2 and 1.0 H_D) and between 0.7 and 0.8 H_D (w = 0.5 H_D), above the fold field in all three (`data/diag_map.csv`). The fastest linear mode is the longest one in the box (n = 1); it grows from 0.70 H_D at w = 0.5 H_D and from 0.60 H_D or below at w = 1.0 H_D and saturates without Q. This replaces the earlier reading of the axis-aligned lam0 = 16 runs (fastest mode n = 6-8, threshold independent of w).
+
+### Slow circular drive across the fold (`scripts/run_slow_drive.py`)
+
+- Diagonal stripes, w = 0.02, 0.05, 0.1 H_D, h0 = 0.65-0.90 H_D, one seed (`data/slow_drive.csv`, traces in `data/slow_drive_traces.csv`).
+- Below the fold field (0.65 and 0.70 H_D) the stripes survive with Q = 0 at all three frequencies. At w = 0.02 H_D they are destroyed at 0.75 H_D, i.e. between 0.70 and 0.75 H_D, as the static fold field 0.74 H_D predicts. The field at which the stripes are destroyed rises with w: 0.70-0.75 (w = 0.05), 0.75-0.80 (w = 0.1) H_D.
+- Above it the end state is the uniform rotating state with Q = 0 in five of eight runs and a texture with Q = +3 to +4 in three (w = 0.02 at 0.90, w = 0.05 at 0.75, w = 0.1 at 0.80 H_D).
