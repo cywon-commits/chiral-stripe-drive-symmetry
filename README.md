@@ -53,3 +53,10 @@ pytest -q
 ## License
 
 MIT.
+
+### Stage-2 checks of the circular map (`scripts/run_stage2_checks.py`)
+
+- Conical saturation field on the lattice, h_sat = 2(sqrt(J^2 + D^2) - J) = 0.960 H_D: a static field along the stripes gives the conical state with V = 1 - (h/h_sat)^2 and Q = 0 (`data/stage2_static.csv`).
+- A static field along q keeps the strained cycloid (V equal to the 1D chain value) up to 1.0 H_D; the 2 pi wall energy changes sign at h_c = 0.592 H_D (continuum pi^2/16), so the stripes are metastable above h_c.
+- The uniform rotating state is linearly stable at all 49 map points; ln V(t)/V(0) follows the linear mode sum within 1-6 % (`data/stage2_uniform.csv`). Transient growth scales as alpha/omega and breaks the uniform state only for omega <= 0.005 H_D at h0 = 0.3 H_D (`data/stage2_traces.csv`).
+- `llg_drive` now also prints V_first, V_last, V_max (three extra columns) and takes init = 3 (uniform rotating start) and the CSDS_TRACE environment variable.

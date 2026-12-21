@@ -1,11 +1,14 @@
 /* Damped LLG on an N x N periodic square lattice with exchange J = 1 and interfacial DMI D,
  * driven by a uniform field  h(t) = Hs + A cos(w t) + B sin(w t).
  * Same model and sign conventions as src/stripe_drive/llg.py (the Python reference).
- * Output (one CSV line): seed,Q_mean,Q_std,Q_min,Q_max,Q_final,mz_mean,max_angle_deg
+ * Output (one CSV line): seed,Q_mean,Q_std,Q_min,Q_max,Q_final,mz_mean,max_angle_deg,V_first,V_last,V_max
+ * V = <|m - <m>|^2> is the spatial variance of the spins (0 for a uniform state), sampled like Q.
  * where Q is the Berg-Luscher skyrmion number sampled NS times per period over the
  * last NAVG periods.
+ * If the environment variable CSDS_TRACE names a file, t,V,Q are also written there at t = 0 and NS times per period for the whole run.
  * usage: llg_drive N D alpha dt w nper navg seed init  Hsx Hsy Hsz  Ax Ay Az  Bx By Bz
  *   init = 0: random spins; init = 1: stripes (q along x, tan q = D) plus noise 1e-3;
+ *   init = 3: uniform state along (Ax, 0, -w) plus noise 1e-4 (stability test of the uniform rotating state);
  *   init = 2: read init.bin (N*N*3 doubles, index order i, j, component) and write final.bin
  */
 #include <math.h>
@@ -41,6 +44,13 @@ static double tri(const double *a, const double *b, const double *c) {
   double den = 1 + a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + b[0] * c[0] + b[1] * c[1] + b[2] * c[2] + c[0] * a[0] + c[1] * a[1] + c[2] * a[2];
   return 2 * atan2(num, den);
 }
+static double variance(double *mx, double *my, double *mz) {
+  double s[3] = {0, 0, 0}, n2 = (double)N * N, v = 0;
+  for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) { int p = IDX(i, j); s[0] += mx[p]; s[1] += my[p]; s[2] += mz[p]; }
+  for (int k = 0; k < 3; k++) s[k] /= n2;
+  for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) { int p = IDX(i, j); double a = mx[p] - s[0], b = my[p] - s[1], c = mz[p] - s[2]; v += a * a + b * b + c * c; }
+  return v / n2;
+}
 static double charge(double *mx, double *my, double *mz, double *maxang, double *mzmean) {
   ghosts(mx); ghosts(my); ghosts(mz);
   double q = 0, cmin = 1, sz = 0;
@@ -69,13 +79,16 @@ int main(int argc, char **argv) {
   for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) {
     double v[3];
     for (int k = 0; k < 3; k++) { double u1 = drand48() + 1e-300, u2 = drand48(); v[k] = sqrt(-2 * log(u1)) * cos(2 * M_PI * u2); }
+    if (init == 3) { double Om = sqrt(A[0] * A[0] + w * w); v[0] = A[0] / Om + 1e-4 * v[0]; v[1] = 1e-4 * v[1]; v[2] = -w / Om + 1e-4 * v[2]; }
     if (init == 1) { v[0] = -sin(q0 * i) + 1e-3 * v[0]; v[1] = 1e-3 * v[1]; v[2] = cos(q0 * i) + 1e-3 * v[2]; }
     double r = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
     for (int k = 0; k < 3; k++) m[k][IDX(i, j)] = v[k] / r;
   }
   if (init == 2) { FILE *f = fopen("init.bin", "rb"); if (!f) return 2; for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) for (int k = 0; k < 3; k++) if (fread(&m[k][IDX(i, j)], 8, 1, f) != 1) return 2; fclose(f); }
   double T = 2 * M_PI / w; int spp = (int)ceil(T / dt); spp += (NS - spp % NS) % NS; dt = T / spp; /* steps per period, multiple of NS */
-  double qs = 0, qss = 0, qmin = 1e9, qmax = -1e9, mzs = 0, angmax = 0, qfin = 0; long cnt = 0;
+  double qs = 0, qss = 0, qmin = 1e9, qmax = -1e9, mzs = 0, angmax = 0, qfin = 0, vfirst = -1, vlast = 0, vmax = 0; long cnt = 0;
+  FILE *tr = getenv("CSDS_TRACE") ? fopen(getenv("CSDS_TRACE"), "w") : NULL;
+  if (tr) { double ang, mzm; fprintf(tr, "%.6f,%.6e,%.4f\n", 0.0, variance(m[0], m[1], m[2]), charge(m[0], m[1], m[2], &ang, &mzm)); }
   for (long step = 0; step < (long)nper * spp; step++) {
     double tt = step * dt, h1[3], h2[3], h3[3];
     for (int k = 0; k < 3; k++) {
@@ -97,13 +110,16 @@ int main(int argc, char **argv) {
       for (int k = 0; k < 3; k++) m[k][p] = v[k] / r;
     }
     long done = step + 1;
+    if (tr && done % (spp / NS) == 0) { double ang, mzm; fprintf(tr, "%.6f,%.6e,%.4f\n", done * dt, variance(m[0], m[1], m[2]), charge(m[0], m[1], m[2], &ang, &mzm)); }
     if (done > (long)(nper - navg) * spp && done % (spp / NS) == 0) {
       double ang, mzm, q = charge(m[0], m[1], m[2], &ang, &mzm);
       qs += q; qss += q * q; if (q < qmin) qmin = q; if (q > qmax) qmax = q; mzs += mzm; if (ang > angmax) angmax = ang; cnt++; qfin = q;
+      double v = variance(m[0], m[1], m[2]); if (vfirst < 0) vfirst = v; vlast = v; if (v > vmax) vmax = v;
     }
   }
+  if (tr) fclose(tr);
   if (init == 2) { FILE *f = fopen("final.bin", "wb"); for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) for (int k = 0; k < 3; k++) fwrite(&m[k][IDX(i, j)], 8, 1, f); fclose(f); }
   double qm = qs / cnt;
-  printf("%ld,%.4f,%.4f,%.1f,%.1f,%.1f,%.4f,%.1f\n", seed, qm, sqrt(fabs(qss / cnt - qm * qm)), qmin, qmax, qfin, mzs / cnt, angmax);
+  printf("%ld,%.4f,%.4f,%.1f,%.1f,%.1f,%.4f,%.1f,%.3e,%.3e,%.3e\n", seed, qm, sqrt(fabs(qss / cnt - qm * qm)), qmin, qmax, qfin, mzs / cnt, angmax, vfirst, vlast, vmax);
   return 0;
 }
