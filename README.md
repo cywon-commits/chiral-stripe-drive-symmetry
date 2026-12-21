@@ -77,3 +77,9 @@ MIT.
 - Diagonal stripes, w = 0.02, 0.05, 0.1 H_D, h0 = 0.65-0.90 H_D, one seed (`data/slow_drive.csv`, traces in `data/slow_drive_traces.csv`).
 - Below the fold field (0.65 and 0.70 H_D) the stripes survive with Q = 0 at all three frequencies. At w = 0.02 H_D they are destroyed at 0.75 H_D, i.e. between 0.70 and 0.75 H_D, as the static fold field 0.74 H_D predicts. The field at which the stripes are destroyed rises with w: 0.70-0.75 (w = 0.05), 0.75-0.80 (w = 0.1) H_D.
 - Above it the end state is the uniform rotating state with Q = 0 in five of eight runs and a texture with Q = +3 to +4 in three (w = 0.02 at 0.90, w = 0.05 at 0.75, w = 0.1 at 0.80 H_D).
+
+### Analytic fold field: circle ansatz (`scripts/fold_circle_ansatz.py`, `figures/fig_fold_field.py`)
+
+- One stripe period as a circle on the spin sphere with opening angle rho and axis tilt tau gives eps = sin^2(rho)(1 - 2 cos tau) - 2 b cos(rho) sin(psi + tau), b = h / H_D. The tilt grows as tau = (b^2/2) sin(2 psi) at small field, so the stripes end earliest near psi = 45 deg.
+- Rigid circle: fold for psi below about 67 deg, continuous end above; minimum 0.648 H_D at psi = 34 deg (`data/fold_circle_ansatz.csv`).
+- With the second-order energy gain of the non-uniform traversal, - b^2 cos^2(psi + tau) / (2 - cos^2 rho): minimum 0.740 H_D at 30-35 deg, against the lattice 0.74 H_D at 40-45 deg (lam0 = 32); the difference over all angles is -0.14 to +0.06 H_D (`data/fold_circle_ansatz_distorted.csv`, `figures/fold_field.png`).
