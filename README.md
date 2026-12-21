@@ -60,3 +60,8 @@ MIT.
 - A static field along q keeps the strained cycloid (V equal to the 1D chain value) up to 1.0 H_D; the 2 pi wall energy changes sign at h_c = 0.592 H_D (continuum pi^2/16), so the stripes are metastable above h_c.
 - The uniform rotating state is linearly stable at all 49 map points; ln V(t)/V(0) follows the linear mode sum within 1-6 % (`data/stage2_uniform.csv`). Transient growth scales as alpha/omega and breaks the uniform state only for omega <= 0.005 H_D at h0 = 0.3 H_D (`data/stage2_traces.csv`).
 - `llg_drive` now also prints V_first, V_last, V_max (three extra columns) and takes init = 3 (uniform rotating start) and the CSDS_TRACE environment variable.
+
+### Linear stability of the driven stripes (`scripts/run_stripe_floquet.py`, `scripts/run_stripe_controls.py`)
+
+- Growth rates of y-dependent perturbations (k_y = 2 pi n / 64) of stripes under the circular drive, from noise 1e-6 (`data/stripe_floquet.csv`). For w = 0.2-0.5 H_D all modes decay for h0 = 0.5-0.7 H_D and grow at 0.8 H_D, fastest at n = 6-8; at w = 0.7 H_D growth starts at 0.5 H_D.
+- Lattice artefact: with no field, stripes along a lattice axis are unstable at n = 1, 2 (`data/stripe_controls.csv`), because the helix along a diagonal is lower in energy by 1.6e-3 J per site (order D^4/16). A static field along q keeps this long-wavelength growth; a field along the stripes removes it.

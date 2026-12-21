@@ -6,6 +6,9 @@
  * where Q is the Berg-Luscher skyrmion number sampled NS times per period over the
  * last NAVG periods.
  * If the environment variable CSDS_TRACE names a file, t,V,Q are also written there at t = 0 and NS times per period for the whole run.
+ * If CSDS_YSPEC names a file, the power S_n of the Fourier components along y (n = 1..NY, wavenumber 2 pi n / N,
+ * summed over x and spin components) is written there at t = 0 and after every whole period. CSDS_NOISE overrides the
+ * noise amplitude of init = 1.
  * usage: llg_drive N D alpha dt w nper navg seed init  Hsx Hsy Hsz  Ax Ay Az  Bx By Bz
  *   init = 0: random spins; init = 1: stripes (q along x, tan q = D) plus noise 1e-3;
  *   init = 3: uniform state along (Ax, 0, -w) plus noise 1e-4 (stability test of the uniform rotating state);
@@ -16,6 +19,7 @@
 #include <stdlib.h>
 #include <string.h>
 #define NS 16
+#define NY 16
 static int N, S;
 static double D, alpha;
 #define IDX(i, j) (((i) + 1) * S + (j) + 1)
@@ -51,6 +55,15 @@ static double variance(double *mx, double *my, double *mz) {
   for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) { int p = IDX(i, j); double a = mx[p] - s[0], b = my[p] - s[1], c = mz[p] - s[2]; v += a * a + b * b + c * c; }
   return v / n2;
 }
+static void yspec(FILE *f, double t, double **m) {
+  double P[NY + 1]; for (int n = 0; n <= NY; n++) P[n] = 0;
+  for (int n = 1; n <= NY; n++) for (int k = 0; k < 3; k++) for (int i = 0; i < N; i++) {
+    double re = 0, im = 0;
+    for (int j = 0; j < N; j++) { double ph = 2 * M_PI * n * j / N, v = m[k][IDX(i, j)]; re += v * cos(ph); im -= v * sin(ph); }
+    P[n] += (re * re + im * im) / ((double)N * N * N);
+  }
+  fprintf(f, "%.6f", t); for (int n = 1; n <= NY; n++) fprintf(f, ",%.6e", P[n]); fprintf(f, "\n");
+}
 static double charge(double *mx, double *my, double *mz, double *maxang, double *mzmean) {
   ghosts(mx); ghosts(my); ghosts(mz);
   double q = 0, cmin = 1, sz = 0;
@@ -80,13 +93,15 @@ int main(int argc, char **argv) {
     double v[3];
     for (int k = 0; k < 3; k++) { double u1 = drand48() + 1e-300, u2 = drand48(); v[k] = sqrt(-2 * log(u1)) * cos(2 * M_PI * u2); }
     if (init == 3) { double Om = sqrt(A[0] * A[0] + w * w); v[0] = A[0] / Om + 1e-4 * v[0]; v[1] = 1e-4 * v[1]; v[2] = -w / Om + 1e-4 * v[2]; }
-    if (init == 1) { v[0] = -sin(q0 * i) + 1e-3 * v[0]; v[1] = 1e-3 * v[1]; v[2] = cos(q0 * i) + 1e-3 * v[2]; }
+    if (init == 1) { double e = getenv("CSDS_NOISE") ? atof(getenv("CSDS_NOISE")) : 1e-3; v[0] = -sin(q0 * i) + e * v[0]; v[1] = e * v[1]; v[2] = cos(q0 * i) + e * v[2]; }
     double r = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
     for (int k = 0; k < 3; k++) m[k][IDX(i, j)] = v[k] / r;
   }
   if (init == 2) { FILE *f = fopen("init.bin", "rb"); if (!f) return 2; for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) for (int k = 0; k < 3; k++) if (fread(&m[k][IDX(i, j)], 8, 1, f) != 1) return 2; fclose(f); }
   double T = 2 * M_PI / w; int spp = (int)ceil(T / dt); spp += (NS - spp % NS) % NS; dt = T / spp; /* steps per period, multiple of NS */
   double qs = 0, qss = 0, qmin = 1e9, qmax = -1e9, mzs = 0, angmax = 0, qfin = 0, vfirst = -1, vlast = 0, vmax = 0; long cnt = 0;
+  FILE *ys = getenv("CSDS_YSPEC") ? fopen(getenv("CSDS_YSPEC"), "w") : NULL;
+  if (ys) yspec(ys, 0.0, m);
   FILE *tr = getenv("CSDS_TRACE") ? fopen(getenv("CSDS_TRACE"), "w") : NULL;
   if (tr) { double ang, mzm; fprintf(tr, "%.6f,%.6e,%.4f\n", 0.0, variance(m[0], m[1], m[2]), charge(m[0], m[1], m[2], &ang, &mzm)); }
   for (long step = 0; step < (long)nper * spp; step++) {
@@ -110,6 +125,7 @@ int main(int argc, char **argv) {
       for (int k = 0; k < 3; k++) m[k][p] = v[k] / r;
     }
     long done = step + 1;
+    if (ys && done % spp == 0) yspec(ys, done * dt, m);
     if (tr && done % (spp / NS) == 0) { double ang, mzm; fprintf(tr, "%.6f,%.6e,%.4f\n", done * dt, variance(m[0], m[1], m[2]), charge(m[0], m[1], m[2], &ang, &mzm)); }
     if (done > (long)(nper - navg) * spp && done % (spp / NS) == 0) {
       double ang, mzm, q = charge(m[0], m[1], m[2], &ang, &mzm);
@@ -118,6 +134,7 @@ int main(int argc, char **argv) {
     }
   }
   if (tr) fclose(tr);
+  if (ys) fclose(ys);
   if (init == 2) { FILE *f = fopen("final.bin", "wb"); for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) for (int k = 0; k < 3; k++) fwrite(&m[k][IDX(i, j)], 8, 1, f); fclose(f); }
   double qm = qs / cnt;
   printf("%ld,%.4f,%.4f,%.1f,%.1f,%.1f,%.4f,%.1f,%.3e,%.3e,%.3e\n", seed, qm, sqrt(fabs(qss / cnt - qm * qm)), qmin, qmax, qfin, mzs / cnt, angmax, vfirst, vlast, vmax);
