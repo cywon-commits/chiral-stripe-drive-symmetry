@@ -8,10 +8,12 @@
  * If the environment variable CSDS_TRACE names a file, t,V,Q are also written there at t = 0 and NS times per period for the whole run.
  * If CSDS_YSPEC names a file, the power S_n of the Fourier components along y (n = 1..NY, wavenumber 2 pi n / N,
  * summed over x and spin components) is written there at t = 0 and after every whole period. CSDS_NOISE overrides the
- * noise amplitude of init = 1.
+ * noise amplitude of init = 1 and 4. With CSDS_DIAG set, the Fourier components are taken along the lines
+ * (c + j, -j), i.e. along diagonal stripes; the wavenumber is then 2 pi n / (N sqrt 2).
  * usage: llg_drive N D alpha dt w nper navg seed init  Hsx Hsy Hsz  Ax Ay Az  Bx By Bz
  *   init = 0: random spins; init = 1: stripes (q along x, tan q = D) plus noise 1e-3;
  *   init = 3: uniform state along (Ax, 0, -w) plus noise 1e-4 (stability test of the uniform rotating state);
+ *   init = 4: stripes with q along the diagonal (1,1), tan p = D / sqrt 2 per lattice step, plus noise as init = 1;
  *   init = 2: read init.bin (N*N*3 doubles, index order i, j, component) and write final.bin
  */
 #include <math.h>
@@ -56,10 +58,11 @@ static double variance(double *mx, double *my, double *mz) {
   return v / n2;
 }
 static void yspec(FILE *f, double t, double **m) {
+  int diag = getenv("CSDS_DIAG") != NULL;
   double P[NY + 1]; for (int n = 0; n <= NY; n++) P[n] = 0;
   for (int n = 1; n <= NY; n++) for (int k = 0; k < 3; k++) for (int i = 0; i < N; i++) {
     double re = 0, im = 0;
-    for (int j = 0; j < N; j++) { double ph = 2 * M_PI * n * j / N, v = m[k][IDX(i, j)]; re += v * cos(ph); im -= v * sin(ph); }
+    for (int j = 0; j < N; j++) { double ph = 2 * M_PI * n * j / N, v = diag ? m[k][IDX((i + j) % N, (N - j) % N)] : m[k][IDX(i, j)]; re += v * cos(ph); im -= v * sin(ph); }
     P[n] += (re * re + im * im) / ((double)N * N * N);
   }
   fprintf(f, "%.6f", t); for (int n = 1; n <= NY; n++) fprintf(f, ",%.6e", P[n]); fprintf(f, "\n");
@@ -94,6 +97,7 @@ int main(int argc, char **argv) {
     for (int k = 0; k < 3; k++) { double u1 = drand48() + 1e-300, u2 = drand48(); v[k] = sqrt(-2 * log(u1)) * cos(2 * M_PI * u2); }
     if (init == 3) { double Om = sqrt(A[0] * A[0] + w * w); v[0] = A[0] / Om + 1e-4 * v[0]; v[1] = 1e-4 * v[1]; v[2] = -w / Om + 1e-4 * v[2]; }
     if (init == 1) { double e = getenv("CSDS_NOISE") ? atof(getenv("CSDS_NOISE")) : 1e-3; v[0] = -sin(q0 * i) + e * v[0]; v[1] = e * v[1]; v[2] = cos(q0 * i) + e * v[2]; }
+    if (init == 4) { double e = getenv("CSDS_NOISE") ? atof(getenv("CSDS_NOISE")) : 1e-3, ph = atan(D / sqrt(2.0)) * (i + j); v[0] = -sin(ph) / sqrt(2.0) + e * v[0]; v[1] = -sin(ph) / sqrt(2.0) + e * v[1]; v[2] = cos(ph) + e * v[2]; }
     double r = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
     for (int k = 0; k < 3; k++) m[k][IDX(i, j)] = v[k] / r;
   }

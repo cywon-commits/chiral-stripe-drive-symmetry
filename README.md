@@ -65,3 +65,9 @@ MIT.
 
 - Growth rates of y-dependent perturbations (k_y = 2 pi n / 64) of stripes under the circular drive, from noise 1e-6 (`data/stripe_floquet.csv`). For w = 0.2-0.5 H_D all modes decay for h0 = 0.5-0.7 H_D and grow at 0.8 H_D, fastest at n = 6-8; at w = 0.7 H_D growth starts at 0.5 H_D.
 - Lattice artefact: with no field, stripes along a lattice axis are unstable at n = 1, 2 (`data/stripe_controls.csv`), because the helix along a diagonal is lower in energy by 1.6e-3 J per site (order D^4/16). A static field along q keeps this long-wavelength growth; a field along the stripes removes it.
+
+### Diagonal stripes and the fold of the stripe state (`scripts/run_diag_checks.py`, `scripts/stripe_fold_field.py`, `scripts/static_oblique_hessian.py`)
+
+- Stripes along the lattice diagonal (wavelength 22.6, D = 0.2813) are the stable orientation: with no field every modulation along the stripes decays to round-off (`data/diag_floquet.csv`). Production runs should use this geometry (`init = 4`, `CSDS_DIAG`).
+- Static in-plane field at angle psi from q: the stripe state stops existing at h_fold(psi), with a minimum of 0.72 H_D (lam0 = 16) and 0.74 H_D (lam0 = 32) near psi = 40 deg; h_fold reaches h_sat at psi = 90 deg and exceeds 1 H_D near psi = 0 (`data/stripe_fold_field_lam*.csv`).
+- Circular drive, diagonal stripes: Q appears between 0.8 and 0.9 H_D (w = 0.2 and 1.0 H_D) and between 0.7 and 0.8 H_D (w = 0.5 H_D), above the fold field in all three (`data/diag_map.csv`). The fastest linear mode is the longest one in the box (n = 1); it grows from 0.70 H_D at w = 0.5 H_D and from 0.60 H_D or below at w = 1.0 H_D and saturates without Q. This replaces the earlier reading of the axis-aligned lam0 = 16 runs (fastest mode n = 6-8, threshold independent of w).
