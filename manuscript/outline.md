@@ -1,0 +1,31 @@
+# Paper I outline (working)
+
+Working title: Drive symmetry and the folding of the stripe state: selection rules for skyrmion creation by uniform oscillating fields in chiral magnets. Target: Phys. Rev. B.
+
+One claim: when a uniform oscillating field creates a net skyrmion number Q from stripes, the sign of Q is fixed by the symmetry of the drive, and the region where Q appears is a wedge that starts at the static fold field of the stripe state.
+
+## Sections
+1. Introduction
+2. Model and symmetry: group of the damped LLG equation, residual symmetry of the stripes, selection rules per drive
+3. Uniform rotating state: rotating frame, damping-like torque, linear stability, transient growth proportional to alpha/omega
+4. Folding of the stripe state: loop on the spin sphere, 1D problem in the rotating frame, circle ansatz, lattice comparison
+5. Dynamical phase diagram: stripes / Q / uniform, wedge shape, omega -> 0 limit, sign statistics
+6. Discussion
+
+## Figures
+| Fig. | Content | Status |
+| --- | --- | --- |
+| 1 | Setup and symmetry (schematic) | to draw |
+| 2 | Selection rules: <Q> per drive | recompute with diagonal stripes |
+| 3 | Uniform rotating state: m_z and decay rate, prediction vs measurement | data in data/stage2_uniform.csv; recompute with diagonal stripes |
+| 4 | Fold of the stripe state: loop schematic and h_fold(psi) | draft figures/fold_field.png |
+| 5 | Dynamical phase diagram in (omega, h0) with the sign of Q | data in data/q_statistics*.csv; denser grid needed |
+| SM | Long-wavelength instability without Q, lattice anisotropy, run-length dependence | data available |
+
+## Calculations still needed
+1. Task A (selection rules) with diagonal stripes
+2. Fold field on the diagonal lattice and at lam0 = 64 (continuum limit)
+3. Lower edge from the zero of the growth rate; denser phase diagram
+4. Damping dependence (alpha = 0.05, 0.2)
+5. Box-size dependence (N = 128)
+6. Read the 14 references not yet read in full
