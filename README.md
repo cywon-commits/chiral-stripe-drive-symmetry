@@ -83,3 +83,10 @@ MIT.
 - One stripe period as a circle on the spin sphere with opening angle rho and axis tilt tau gives eps = sin^2(rho)(1 - 2 cos tau) - 2 b cos(rho) sin(psi + tau), b = h / H_D. The tilt grows as tau = (b^2/2) sin(2 psi) at small field, so the stripes end earliest near psi = 45 deg.
 - Rigid circle: fold for psi below about 67 deg, continuous end above; minimum 0.648 H_D at psi = 34 deg (`data/fold_circle_ansatz.csv`).
 - With the second-order energy gain of the non-uniform traversal, - b^2 cos^2(psi + tau) / (2 - cos^2 rho): minimum 0.740 H_D at 30-35 deg, against the lattice 0.74 H_D at 40-45 deg (lam0 = 32); the difference over all angles is -0.14 to +0.06 H_D (`data/fold_circle_ansatz_distorted.csv`, `figures/fold_field.png`).
+
+### End-state statistics under the circular drive (`scripts/run_q_statistics.py`)
+
+- Diagonal stripes, w = 0.05, 0.1, 0.2, 0.5 H_D, h0 = 0.75-1.0 H_D, 8 seeds per point, 160 runs (`data/q_statistics.csv`, per run in `data/q_statistics_runs.csv`).
+- The end state is the same for all 8 seeds at 19 of 20 points (7 of 8 at the other). With increasing h0 the order is stripes, texture with Q, uniform rotating state.
+- Q band: 0.75 H_D only (w = 0.05), 0.80-0.85 (w = 0.1), 0.90-1.00 (w = 0.2), 0.80-1.00 (w = 0.5); the band narrows towards the fold field as w decreases.
+- All 71 runs with Q have Q > 0, the sign fixed by the handedness of the drive.
