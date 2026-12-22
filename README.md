@@ -90,3 +90,8 @@ MIT.
 - The end state is the same for all 8 seeds at 19 of 20 points (7 of 8 at the other). With increasing h0 the order is stripes, texture with Q, uniform rotating state.
 - Q band: 0.75 H_D only (w = 0.05), 0.80-0.85 (w = 0.1), 0.90-1.00 (w = 0.2), 0.80-1.00 (w = 0.5); the band narrows towards the fold field as w decreases.
 - All 71 runs with Q have Q > 0, the sign fixed by the handedness of the drive.
+
+### Follow-ups to the statistics (`scripts/run_followups.py`)
+
+- Slow drive w = 0.02 H_D, 8 seeds: uniform in 8 of 8 at 0.80 and 1.00 H_D; at 0.90 H_D uniform in 7 and Q = +1 in 1, with Q of 1 or 2 appearing during the collapse in 5 of 8 (`data/followup_slow.csv`). The earlier single run with Q = +3 is a minority outcome.
+- Runs four times longer (26000 time units): Q stays in all 12 runs at four points of the Q band, changing by at most 1. The stripe point (w = 0.2, h0 = 0.85 H_D) has Q = 0 at 6500 and Q = +4 to +8 from 13000 on in both seeds, so the lower edges from the 6500-unit runs are upper bounds; (w = 0.1, 0.75 H_D) keeps its stripes (`data/followup_long.csv`).
