@@ -122,3 +122,10 @@ MIT.
 - Growth rates at the same wavenumber agree between the boxes (k_s = q0/4: +18.6 against +19.3 at w = 0.5, h0 = 0.70 H_D; +13.5 against +13.5 at w = 0.2, 0.85 H_D; -1.68 against -1.67 at w = 0.2, 0.80 H_D). The longer mode k_s = q0/8 decays, so the fastest mode sits near q0/4 and the 64 x 64 box contains it.
 - Q per wavelength^2 is lower in the larger box at slow drive (0.19-0.34 against 0.42 at w = 0.05; 0.31-0.38 against 0.56 at w = 0.1) and the same at w = 0.5 H_D (0.84-1.03 against 0.95-1.00).
 - No run in the diagonal geometry has Q below 0.75 H_D; at w = 0.5 H_D the stripes are linearly unstable at 0.70 H_D but end without Q.
+
+### Dynamical phase diagram in the 128 x 128 box (`scripts/run_phase_diagram.py`, `figures/fig_phase_diagram.py`)
+
+- alpha = 0.1, w = 0.05, 0.1, 0.2, 0.5, 1.0 H_D, h0 = 0.70-1.20 H_D, 2 seeds, 90 runs of which 24 are reused from the box-size check (`data/phase_diagram.csv`, per run in `data/phase_diagram_runs.csv`, `figures/phase_diagram.png`).
+- Both seeds agree at all 45 points. Q band (h0 / H_D): 0.75 at w = 0.05; 0.80-0.85 at 0.1; 0.85-1.00 at 0.2; 0.75-1.20 at 0.5; 0.85-1.20 at 1.0. Stripes below, the uniform rotating state above where the band ends inside the range.
+- No Q below 0.75 H_D (fold field 0.740 H_D); all 44 runs with Q have Q > 0.
+- Not explained: Q at w = 0.05 H_D, h0 = 1.10 H_D between uniform points at 1.00 and 1.20 H_D; the lower edge at w = 0.5 H_D lies below those at 0.2 and 1.0 H_D.

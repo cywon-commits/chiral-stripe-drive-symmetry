@@ -19,13 +19,13 @@ One claim: when a uniform oscillating field creates a net skyrmion number Q from
 | 2 | Selection rules: <Q> per drive | recompute with diagonal stripes |
 | 3 | Uniform rotating state: m_z and decay rate, prediction vs measurement | data in data/stage2_uniform.csv; recompute with diagonal stripes |
 | 4 | Fold of the stripe state: loop schematic and h_fold(psi) | draft figures/fold_field.png |
-| 5 | Dynamical phase diagram in (omega, h0) with the sign of Q | data in data/q_statistics*.csv; denser grid needed |
+| 5 | Dynamical phase diagram in (omega/alpha, h0) with the sign of Q | draft figures/phase_diagram.png |
 | SM | Long-wavelength instability without Q, lattice anisotropy, run-length dependence | data available |
 
 ## Calculations still needed
 1. Task A (selection rules) with diagonal stripes: done, see data/selection_rules_diag*.csv
 2. Fold field on the diagonal lattice and at lam0 = 64 (continuum limit): done, 0.747 H_D, see data/fold_continuum.csv
-3. Lower edge from the zero of the growth rate; denser phase diagram
+3. Phase diagram in the 128 x 128 box: done at 45 points, 2 seeds (data/phase_diagram.csv, figures/phase_diagram.png); still open: lower edge from the zero of the growth rate, more seeds, the island at w = 0.05, h0 = 1.10 H_D
 4. Damping dependence (alpha = 0.05, 0.2): done at 3 seeds, see data/alpha_dependence.csv; state the sign rule as an antisymmetry under reversal of handedness, with the sign statistics per alpha
 5. Box-size dependence (N = 128): done at 12 points, see data/box_size_runs.csv; use N = 128 for the final phase diagram
 6. Read the 14 references not yet read in full
