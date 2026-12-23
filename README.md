@@ -95,3 +95,10 @@ MIT.
 
 - Slow drive w = 0.02 H_D, 8 seeds: uniform in 8 of 8 at 0.80 and 1.00 H_D; at 0.90 H_D uniform in 7 and Q = +1 in 1, with Q of 1 or 2 appearing during the collapse in 5 of 8 (`data/followup_slow.csv`). The earlier single run with Q = +3 is a minority outcome.
 - Runs four times longer (26000 time units): Q stays in all 12 runs at four points of the Q band, changing by at most 1. The stripe point (w = 0.2, h0 = 0.85 H_D) has Q = 0 at 6500 and Q = +4 to +8 from 13000 on in both seeds, so the lower edges from the 6500-unit runs are upper bounds; (w = 0.1, 0.75 H_D) keeps its stripes (`data/followup_long.csv`).
+
+### Damping dependence (`scripts/run_alpha_dependence.py`)
+
+- alpha = 0.05 and 0.2, 3 seeds per point, run length 650/alpha time units, 78 runs (`data/alpha_dependence.csv`, per run in `data/alpha_dependence_runs.csv`).
+- Slow drive with w/alpha = 0.2 H_D: stripes at 0.70 H_D and the uniform state at 0.75 and 0.80 H_D for both values of alpha, as for alpha = 0.1. The field at which the stripes are destroyed does not depend on alpha.
+- At equal w/alpha the end states agree with alpha = 0.1 exactly for w/alpha = 0.5 H_D (Q at 0.75 H_D only) and within one amplitude step (0.05 H_D) for w/alpha = 1 and 2 H_D.
+- Sign of Q: 22 of 24 Q runs have Q > 0; the two with Q = -1 are at alpha = 0.05, w = 0.05 H_D. The symmetry fixes how Q changes when the handedness is reversed, not the sign of each run.
