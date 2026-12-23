@@ -148,3 +148,6 @@ MIT.
 
 ## Manuscript
 `manuscript/paper1.tex` (REVTeX 4.2), first draft.
+
+## Floquet stability of the uniform rotating state
+`python scripts/uniform_floquet.py` (about 15 min on 2 cores) writes `uniform_floquet_map.csv`, `uniform_floquet_traces.csv`, `uniform_floquet_end.csv`: full linearised dynamics with precession. All Floquet exponents are negative at 64 drives.
