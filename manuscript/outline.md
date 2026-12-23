@@ -15,7 +15,7 @@ One claim: when a uniform oscillating field creates a net skyrmion number Q from
 ## Figures
 | Fig. | Content | Status |
 | --- | --- | --- |
-| 1 | Setup and symmetry (schematic) | to draw |
+| 1 | Setup and symmetry (schematic) | figures/setup.png |
 | 2 | Selection rules: <Q> per drive | figures/selection_rules.png |
 | 3 | Uniform rotating state: decay and transient growth, prediction vs measurement | figures/uniform_state.png (lam0 = 16 lattice). Floquet calculation with precession (scripts/uniform_floquet.py): all exponents negative at 64 drives; it coincides with Eq. 4, and the slow decay in the simulation at omega = 0.01 H_D after the maximum is a second-order effect of the noise amplitude (scripts/run_uniform_nonlinear.py): closed |
 | 4 | Loops on the spin sphere; h_eq, h_fold and ansatz vs psi | figures/fold_and_equilibrium.png |
@@ -41,4 +41,6 @@ One claim: when a uniform oscillating field creates a net skyrmion number Q from
 - Mueller, Rosch and Garst, New J. Phys. 18, 065006 (2016), doi:10.1088/1367-2630/18/6/065006: kink energy vanishes at h = pi^2/16 (their Eq. 16), same as our h_c; with open edges the field-polarized state is unstable at the edge below 0.4067 H_D. Our boxes are periodic; mention in the discussion.
 
 ## Draft
-manuscript/paper1.tex (REVTeX 4.2), first draft 2026-12-23. Fig. 1 (schematic) still to draw; Figs. 2-4 drawn by figures/fig_*.py; Fig. 5 = figures/phase_diagram.png.
+manuscript/paper1.tex (REVTeX 4.2), first draft 2026-12-23. Figs. 1-4 drawn by figures/fig_*.py; Fig. 5 = figures/phase_diagram.png.
+
+Antisymmetry test with 100 seeds per sense (2026-12-23): +2.02 +- 0.13 and -2.06 +- 0.14, sum -0.05 +- 0.19. Closed.
