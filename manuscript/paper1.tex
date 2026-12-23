@@ -58,7 +58,11 @@ Let $\langle Q\rangle$ be the mean of $Q$ over an ensemble of initial states and
 Rule 3 is an antisymmetry of the mean. It does not fix the sign of $Q$ in a single run.
 
 \subsection{Numerical test}
-Table~\ref{tab:rules} lists $\langle Q\rangle$ in a $64^2$ box at $\alpha=0.1$, $\omega=0.5\,\HD$ (data/selection\_rules\_diag.csv). From random initial states, a linear drive along $z$ and no drive give means consistent with zero; static fields $\pm0.35\,\HD$ along $z$ and the two members of the mirror pair of rule 2 give opposite signs; the two circular drives give $+8.7\pm0.4$ and $-8.9\pm0.4$. From stripes, the linear drives leave the stripes intact at the amplitudes tested, so that $Q=0$ there is a weak test of rule 1; the circular drives give $+8.5\pm0.3$ and $-8.8\pm0.3$.
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{selection_rules.png}
+\caption{Skyrmion number per drive on a $64^2$ lattice at $\alpha=0.1$, $\omega=0.5\,\HD$; amplitudes in units of $\HD$. Small dots: single runs (mean of $Q$ over the run). Large symbols: mean over six runs with its standard error. (a) From diagonal stripes. The linear drives leave the stripes intact. (b) From random initial states. Data: data/selection\_rules\_diag\_runs.csv.}\label{fig:rules}
+\end{figure*}
+Figure~\ref{fig:rules} and Table~\ref{tab:rules} give $\langle Q\rangle$ in a $64^2$ box at $\alpha=0.1$, $\omega=0.5\,\HD$ (data/selection\_rules\_diag.csv). From random initial states, a linear drive along $z$ and no drive give means consistent with zero; static fields $\pm0.35\,\HD$ along $z$ and the two members of the mirror pair of rule 2 give opposite signs; the two circular drives give $+8.7\pm0.4$ and $-8.9\pm0.4$. From stripes, the linear drives leave the stripes intact at the amplitudes tested, so that $Q=0$ there is a weak test of rule 1; the circular drives give $+8.5\pm0.3$ and $-8.8\pm0.3$.
 
 Single runs can have either sign. At $\alpha=0.05$, $\omega=0.05\,\HD$, $h_0=0.80\,\HD$, with initial states that are exact mirror images of each other, 32 runs per sense give $+2.30\pm0.22$ and $-1.73\pm0.25$; the sum, $+0.57\pm0.34$, is $1.7$ standard errors from zero (data/selection\_rules\_diag\_mirror.csv).
 % TODO: about 100 seeds per sense for the final version.
@@ -86,6 +90,10 @@ Random & circular $-$, $0.9$ & $-8.9\pm0.4$\\
 \end{table}
 
 \section{Uniform rotating state}\label{sec:uniform}
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{uniform_state.png}
+\caption{Perturbations of the uniform rotating state on a $64^2$ lattice with $D=\tan(2\pi/16)$, $\alpha=0.1$. (a) Logarithmic change of the spin variance $V$ over the run for 49 drives, measured against the mode sum of Eq.~\eqref{eq:rk}; open squares have $B<\HD$. (b) First three quarters of a period at $h_0=0.3\,\HD$. The maxima follow Eq.~\eqref{eq:rk}; at $\omega=0.005\,\HD$ the growth saturates at $V$ of order one, and at $\omega=0.01\,\HD$ the decay after the maximum is slower than predicted. Data: data/stage2\_uniform.csv, data/stage2\_traces.csv.}\label{fig:uniform}
+\end{figure*}
 For the circular drive we write $\vm=R_z(\omega t)\vn$. Equation~\eqref{eq:llg} becomes
 \begin{equation}
 \dot{\vn}=-\vn\times(\bm H[\vn]+\bm B)+\alpha\,\vn\times\dot{\vn}+\alpha\omega\,\vn\times(\hat z\times\vn),\label{eq:rot}
@@ -99,8 +107,7 @@ r_{\bm k}(t)={}&\alpha'\Big[2D\sin\theta\,(\sin k_x\sin\omega t-\sin k_y\cos\ome
 \end{align}
 with $\sin\theta=h_0/B$ and $\alpha'=\alpha/(1+\alpha^2)$. The DM term averages to zero over a period, so the mean rate is negative for every $\bm k$ and every $h_0>0$: the uniform rotating state is linearly stable. In the continuum limit the instantaneous rate is positive for some $\bm k$ if and only if $B<\HD$. Modes then grow during part of each period and decay during the rest, with a transient amplification whose exponent scales as $\alpha/\omega$.
 
-Simulations started from the uniform state with small noise decay at all 49 points of a map in $(\omega,h_0)$, 19 of which have $B<\HD$; the measured decay of the spin variance over the run agrees with Eq.~\eqref{eq:rk} within a factor $0.94$--$0.99$ in the exponent (data/stage2\_uniform.csv). At $h_0=0.3\,\HD$ the transient growth of the logarithm of the variance is $0.17$, $7.2$ and $17.7$ (saturated) for $\omega=0.02$, $0.01$ and $0.005\,\HD$, against predicted $0.62$, $7.8$ and $23.2$ (data/stage2\_traces.csv).
-% TODO: Fig. 3 from these two files.
+Simulations started from the uniform state with small noise (Fig.~\ref{fig:uniform}) decay at all 49 points of a map in $(\omega,h_0)$, 19 of which have $B<\HD$; the measured decay of the spin variance over the run agrees with Eq.~\eqref{eq:rk} within a factor $0.94$--$0.99$ in the exponent (data/stage2\_uniform.csv). At $h_0=0.3\,\HD$ the transient growth of the logarithm of the variance is $0.17$, $7.2$ and $17.7$ (saturated) for $\omega=0.02$, $0.01$ and $0.005\,\HD$, against predicted $0.62$, $7.8$ and $23.2$ (data/stage2\_traces.csv). After the maximum the measured decay at $\omega=0.01\,\HD$ is slower than Eq.~\eqref{eq:rk} gives; the formula keeps only the damping part of the linear dynamics.
 The region of drive parameters with $Q\neq0$ is thus bistable with the uniform state, and which state is reached depends on the history. The relevant question is when the stripe state is destroyed.
 
 \section{Metastability limit of the stripe state}\label{sec:fold}
@@ -110,14 +117,18 @@ At low frequency the stripes follow a slowly rotating in-plane field, which at e
 For that model the transition from the modulated to the uniform state is continuous when the field is along the axis (the cone closes, at $h=\HD$ in the continuum) and when it is perpendicular (the period diverges, at $h=\pi^2\HD/16$, where the energy of a $2\pi$ wall vanishes \cite{Mueller2016}); at intermediate angles it is discontinuous, and the modulated state remains metastable above the transition \cite{Laliena2016,Masaki2020}.
 
 \subsection{Equilibrium line and metastability limit}
-We computed both fields on a chain along $\bm q$ with $\lambda_0=32$ sites (data/equilibrium\_vs\_fold.csv). The equilibrium field $\heq(\psi)$ is the field at which the energy of the modulated state, minimized over its period, equals that of the uniform state. The metastability limit $\hfold(\psi)$ is the field at which the state of fixed period $\lambda_0$, followed from zero field in steps of $0.01\,\HD$, ceases to exist.
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fold_and_equilibrium.png}
+\caption{(a) Loop traced by the stripe state on the spin sphere in a static in-plane field at $\psi=40^\circ$ to $\bm q$ (chain with $\lambda_0=32$); dashed parts are on the far side. $\hat q$ is along the wave vector and $\hat s$ along the stripes. (b) Equilibrium transition field $\heq$ (squares), metastability limit $\hfold$ of the state of fixed period (circles) and the circle ansatz with distortion (dashed). The stripes are metastable in the shaded region. Data: data/equilibrium\_vs\_fold.csv, data/fold\_circle\_ansatz\_distorted.csv.}\label{fig:fold}
+\end{figure*}
+We computed both fields [Fig.~\ref{fig:fold}(b)] on a chain along $\bm q$ with $\lambda_0=32$ sites (data/equilibrium\_vs\_fold.csv). The equilibrium field $\heq(\psi)$ is the field at which the energy of the modulated state, minimized over its period, equals that of the uniform state. The metastability limit $\hfold(\psi)$ is the field at which the state of fixed period $\lambda_0$, followed from zero field in steps of $0.01\,\HD$, ceases to exist.
 
 $\heq$ rises monotonically from $0.611\,\HD$ at $\psi=0$ to $0.990\,\HD$ at $\psi=90^\circ$; the continuum values at the two ends are $\pi^2/16=0.617$ and $1$. Just below $\heq$ the spin variance of the modulated state is between $0.52$ and $0.66$ for $\psi\le45^\circ$ and falls to $0.02$ at $\psi=70^\circ$ and to $10^{-3}$ from $75^\circ$ on: the transition is discontinuous at intermediate angles and continuous near the stripe direction, as in Ref.~\cite{Laliena2016}, with the tricritical point between $70^\circ$ and $75^\circ$ on this chain.
 
 $\hfold$ lies above $\heq$ wherever the transition is discontinuous. The difference is $0.43\,\HD$ at $\psi=5^\circ$, $0.065\,\HD$ at $40^\circ$ and $0.005\,\HD$ at $60^\circ$--$70^\circ$; from $75^\circ$ on the two agree within the field step. Unlike $\heq$, $\hfold$ is not monotonic: it exceeds $\HD$ near $\psi=0$, where the mirror symmetry protects the state, has a minimum of $0.74\,\HD$ at $\psi=40^\circ$--$45^\circ$, and rises to the saturation field at $90^\circ$. With a finer field step the minimum is $0.740\,\HD$ at $\lambda_0=32$ and $0.745\,\HD$ at $\lambda_0=64$, and it extrapolates to $0.748\,\HD$ in the continuum (data/fold\_continuum.csv). Between $\heq$ and $\hfold$ the stripes are metastable; a field that rotates through all angles can destroy them only if its amplitude exceeds the minimum of $\hfold$.
 
 \subsection{Why the state folds}
-The stripe state traces a closed loop on the spin sphere. A loop on $S^2$ is not protected by topology, since $\pi_1(S^2)=0$: it can be contracted to the point $\vm\parallel\bm h$ without unwinding. At $\psi=0$ the mirror that contains $\bm q$ and $\hat z$ confines the loop to a great circle, on which the winding is protected, and the state ends only when the period diverges. For $\psi\neq0$ the loop tilts toward the field and shrinks; at $\hfold$ the tilted loop loses its stability and collapses.
+The stripe state traces a closed loop on the spin sphere [Fig.~\ref{fig:fold}(a)]. A loop on $S^2$ is not protected by topology, since $\pi_1(S^2)=0$: it can be contracted to the point $\vm\parallel\bm h$ without unwinding. At $\psi=0$ the mirror that contains $\bm q$ and $\hat z$ confines the loop to a great circle, on which the winding is protected, and the state ends only when the period diverges. For $\psi\neq0$ the loop tilts toward the field and shrinks; at $\hfold$ the tilted loop loses its stability and collapses.
 
 A two-parameter ansatz reproduces this. Take a circle of opening angle $\rho$ about an axis $\hat a=(\sin\tau,\cos\tau,0)$ in the basis $(\hat q,\hat s,\hat z)$,
 \begin{equation}
@@ -132,7 +143,7 @@ Minimizing over $\rho$ gives $\cos\rho=b\sin(\psi+\tau)/(2\cos\tau-1)$, and the 
 b^2=\frac{\sin\tau\,(2\cos\tau-1)^2}{\sin(\psi+\tau)\,[\cos\psi+\cos(\psi+\tau)(\cos\tau-1)]}.
 \end{equation}
 At small field the axis tilts by $\tau\simeq(b^2/2)\sin2\psi$. The fold is the first maximum of $b(\tau)$. The ansatz gives a fold for $\psi\lesssim67^\circ$ and a continuous end above, with a minimum of $0.65\,\HD$ at $\psi=34^\circ$; adding the second-order distortion of the circle, $-b^2\cos^2(\psi+\tau)/(2-\cos^2\!\rho)$, raises the minimum to $0.74\,\HD$ at $\psi=30$--$35^\circ$ (data/fold\_circle\_ansatz\_distorted.csv). The difference from the lattice result is between $-0.14$ and $+0.06\,\HD$ over all angles.
-% TODO: closed form for h_fold(psi); Fig. 4 = loop schematic + h_fold, h_eq and ansatz versus psi.
+% TODO: closed form for h_fold(psi).
 
 \section{Dynamical phase diagram}\label{sec:phase}
 We now drive diagonal stripes with $\bm h=h_0(\cos\omega t,\sin\omega t,0)$ in a $128^2$ box at $\alpha=0.1$. The amplitude is ramped up linearly over two periods and then held; runs last 6500 time units, and each point has two seeds. With a sudden switch-on an isolated point with $Q\neq0$ appears at $\omega=0.05\,\HD$, $h_0=1.10\,\HD$; it is absent with the ramp and when the field is switched on along $\bm q$ or along the stripes, so we attribute it to the quench (data/island.csv).

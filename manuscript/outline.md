@@ -16,9 +16,9 @@ One claim: when a uniform oscillating field creates a net skyrmion number Q from
 | Fig. | Content | Status |
 | --- | --- | --- |
 | 1 | Setup and symmetry (schematic) | to draw |
-| 2 | Selection rules: <Q> per drive | recompute with diagonal stripes |
-| 3 | Uniform rotating state: m_z and decay rate, prediction vs measurement | data in data/stage2_uniform.csv; recompute with diagonal stripes |
-| 4 | Fold of the stripe state: loop schematic and h_fold(psi) | draft figures/fold_field.png |
+| 2 | Selection rules: <Q> per drive | figures/selection_rules.png |
+| 3 | Uniform rotating state: decay and transient growth, prediction vs measurement | figures/uniform_state.png (lam0 = 16 lattice; Eq. 4 underestimates V after the maximum at omega = 0.01 H_D: open) |
+| 4 | Loops on the spin sphere; h_eq, h_fold and ansatz vs psi | figures/fold_and_equilibrium.png |
 | 5 | Dynamical phase diagram in (omega/alpha, h0) with the sign of Q | draft figures/phase_diagram.png from data/phase_diagram_ramp.csv (ramped drive) |
 | SM | Long-wavelength instability without Q, lattice anisotropy, run-length dependence | data available |
 
@@ -41,4 +41,4 @@ One claim: when a uniform oscillating field creates a net skyrmion number Q from
 - Mueller, Rosch and Garst, New J. Phys. 18, 065006 (2016), doi:10.1088/1367-2630/18/6/065006: kink energy vanishes at h = pi^2/16 (their Eq. 16), same as our h_c; with open edges the field-polarized state is unstable at the edge below 0.4067 H_D. Our boxes are periodic; mention in the discussion.
 
 ## Draft
-manuscript/paper1.tex (REVTeX 4.2), first draft 2026-12-23. Figures 1-4 still to draw; Fig. 5 = figures/phase_diagram.png.
+manuscript/paper1.tex (REVTeX 4.2), first draft 2026-12-23. Fig. 1 (schematic) still to draw; Figs. 2-4 drawn by figures/fig_*.py; Fig. 5 = figures/phase_diagram.png.
