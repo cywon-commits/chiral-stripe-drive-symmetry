@@ -17,7 +17,7 @@ One claim: when a uniform oscillating field creates a net skyrmion number Q from
 | --- | --- | --- |
 | 1 | Setup and symmetry (schematic) | to draw |
 | 2 | Selection rules: <Q> per drive | figures/selection_rules.png |
-| 3 | Uniform rotating state: decay and transient growth, prediction vs measurement | figures/uniform_state.png (lam0 = 16 lattice). Floquet calculation with precession (scripts/uniform_floquet.py): all exponents negative at 64 drives; it coincides with Eq. 4, so the slow decay in the simulation at omega = 0.01 H_D after the maximum is not explained by linear theory: open |
+| 3 | Uniform rotating state: decay and transient growth, prediction vs measurement | figures/uniform_state.png (lam0 = 16 lattice). Floquet calculation with precession (scripts/uniform_floquet.py): all exponents negative at 64 drives; it coincides with Eq. 4, and the slow decay in the simulation at omega = 0.01 H_D after the maximum is a second-order effect of the noise amplitude (scripts/run_uniform_nonlinear.py): closed |
 | 4 | Loops on the spin sphere; h_eq, h_fold and ansatz vs psi | figures/fold_and_equilibrium.png |
 | 5 | Dynamical phase diagram in (omega/alpha, h0) with the sign of Q | draft figures/phase_diagram.png from data/phase_diagram_ramp.csv (ramped drive) |
 | SM | Long-wavelength instability without Q, lattice anisotropy, run-length dependence | data available |

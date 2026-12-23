@@ -1,5 +1,5 @@
 """Fig. 3: decay and transient growth of perturbations of the uniform rotating state, measured against Eq. (4).
-Reads data/stage2_uniform.csv and data/stage2_traces.csv (64 x 64 sites, D = tan(2 pi / 16), alpha = 0.1).
+Reads data/stage2_uniform.csv, data/stage2_traces.csv and data/uniform_nonlinear.csv (64 x 64 sites, D = tan(2 pi / 16), alpha = 0.1).
 Usage: python figures/fig_uniform_state.py   (writes figures/uniform_state.png)
 """
 from pathlib import Path
@@ -23,8 +23,10 @@ def draw():
         b.plot(per[k], d.ln_V_ratio_predicted.to_numpy()[k], color=col, lw=1.2)
         b.plot(per[k], meas[k], mk, ms=3.6, mfc="white", mec=col, mew=0.9, ls="none")
         hs.append(b.plot([], [], mk, ms=3.6, mfc="white", mec=col, mew=0.9, color=col, lw=1.2, ls="-", label=rf"$\omega = {w:g}\,H_D$")[0])
+    nl = pd.read_csv(root / "data" / "uniform_nonlinear.csv"); nl = nl[(nl.case == "amplitude") & (nl.noise == 1e-7) & (nl.t_over_period <= 0.76)]
+    b.plot(nl.t_over_period, nl.ln_V_ratio, "s", ms=2.6, color=BLUE, mew=0, ls="none", zorder=4)
     first = b.legend(handles=hs, loc="upper right", handletextpad=0.4, borderaxespad=0.1); b.add_artist(first)
-    b.legend(handles=[plt.Line2D([], [], color=DARK, lw=1.2, label="Eq. (4)"), plt.Line2D([], [], marker="o", ms=3.6, mfc="white", mec=DARK, mew=0.9, ls="none", label="simulation")], loc="lower left", handletextpad=0.4)
+    b.legend(handles=[plt.Line2D([], [], color=DARK, lw=1.2, label="Eq. (4)"), plt.Line2D([], [], marker="o", ms=3.6, mfc="white", mec=DARK, mew=0.9, ls="none", label=r"simulation, noise $10^{-4}$"), plt.Line2D([], [], marker="s", ms=2.6, color=BLUE, mew=0, ls="none", label=r"noise $10^{-7}$, $\omega = 0.01\,H_D$")], loc="lower left", handletextpad=0.4)
     b.set_xlabel(r"time (drive periods)"); b.set_ylabel(r"$\ln[V(t)/V(0)]$"); b.set_xlim(0, 0.8); b.set_ylim(-48, 48)
     b.set_title(r"Transient growth, $h_0 = 0.3\,H_D$"); letter(b, "b", dx=-0.2)
     return fig
