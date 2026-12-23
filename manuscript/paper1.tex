@@ -1,5 +1,5 @@
 % Paper I, first draft (2026-12-23). Numbers are taken from data/*.csv of this repository; the file is named at each number.
-% Open items are marked TODO. Background citations in the introduction are still to be added: only papers read in the original are cited.
+% Open items are marked TODO. Only papers read in the original are cited.
 \documentclass[aps,prb,twocolumn,superscriptaddress,floatfix]{revtex4-2}
 \usepackage{amsmath,amssymb,graphicx,bm}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
@@ -23,8 +23,9 @@ A spatially uniform oscillating magnetic field can turn the stripe state of a tw
 \maketitle
 
 \section{Introduction}
-% TODO: background citations (skyrmion lattices, helical ground state, creation methods) to be added after they are read in the original.
-In a two-dimensional magnet with exchange stiffness $A$ and interfacial Dzyaloshinskii--Moriya (DM) coupling $D$, the ground state at zero field is a cycloid of wave number $q_0 = D/2A$, seen in images as stripes. The ends of broken stripes are merons with skyrmion number $1/2$ \cite{Ezawa2011}, and a dislocation of the stripe pattern with a Burgers vector of one wavelength carries $Q=\pm 1/2$ \cite{Schoenherr2018}. A stripe pattern can therefore gain a net skyrmion number only through events that create such defects with a preferred sign. An equilibrium route is a static field perpendicular to the film. Here we ask what a spatially uniform, time-periodic field can do without any static field.
+Magnets without inversion symmetry carry a Dzyaloshinskii--Moriya (DM) coupling that favours a fixed sense of rotation of the magnetization. In the cubic helimagnet MnSi the ground state at zero field is a helix, and a lattice of skyrmion lines appears in a small applied field \cite{Muhlbauer2009}; that skyrmion textures can be ground states of chiral magnets was argued from a continuum model \cite{Roessler2006}. In ultrathin films the DM coupling comes from the interface and favours N\'eel rotation: above a critical coupling, which vanishes without anisotropy, the uniform state gives way to a cycloid \cite{Rohart2013}.
+
+We consider this simplest case, a two-dimensional magnet with exchange stiffness $A$ and interfacial DM coupling $D$ and no anisotropy. The ground state at zero field is a cycloid of wave number $q_0 = D/2A$, seen in images as stripes. The ends of broken stripes are merons with skyrmion number $1/2$ \cite{Ezawa2011}, and a dislocation of the stripe pattern with a Burgers vector of one wavelength likewise carries $Q=\pm 1/2$, with a sign set by the magnetization at its core \cite{Schoenherr2018}. A stripe pattern can therefore gain a net skyrmion number only through events that create such defects with a preferred sign. An equilibrium route is a static field perpendicular to the film. Here we ask what a spatially uniform, time-periodic field can do without any static field.
 
 Two earlier results frame the question. First, a circularly polarized in-plane field acts in the co-rotating frame as a static field with a component $-\omega$ along the rotation axis, and it was used to create skyrmions from the field-polarized state \cite{Miyake2020}. In that work a static perpendicular field was present, a uniform system gave no skyrmions, and holes in the sample were needed to focus spin waves. Second, a square-wave perpendicular field added to a static bias changes the mean skyrmion number of a lattice model \cite{DemirVatansever2026}. Neither work states what the symmetry of the drive alone allows, and neither starts from the stripe state at zero bias.
 
@@ -183,11 +184,14 @@ Open points are the lower edge of the band, in particular its minimum near $\ome
 % TODO
 \end{acknowledgments}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{Muhlbauer2009} S. M\"uhlbauer, B. Binz, F. Jonietz, C. Pfleiderer, A. Rosch, A. Neubauer, R. Georgii, and P. B\"oni, Skyrmion lattice in a chiral magnet, Science \textbf{323}, 915 (2009), \href{https://doi.org/10.1126/science.1166767}{doi:10.1126/science.1166767}.
+\bibitem{Roessler2006} U. K. R\"o{\ss}ler, A. N. Bogdanov, and C. Pfleiderer, Spontaneous skyrmion ground states in magnetic metals, Nature (London) \textbf{442}, 797 (2006), \href{https://doi.org/10.1038/nature05056}{doi:10.1038/nature05056}.
+\bibitem{Rohart2013} S. Rohart and A. Thiaville, Skyrmion confinement in ultrathin film nanostructures in the presence of Dzyaloshinskii-Moriya interaction, Phys. Rev. B \textbf{88}, 184422 (2013), \href{https://doi.org/10.1103/PhysRevB.88.184422}{doi:10.1103/PhysRevB.88.184422}.
 \bibitem{Ezawa2011} M. Ezawa, Compact merons and skyrmions in thin chiral magnetic films, Phys. Rev. B \textbf{83}, 100408(R) (2011), \href{https://doi.org/10.1103/PhysRevB.83.100408}{doi:10.1103/PhysRevB.83.100408}.
-\bibitem{Schoenherr2018} P. Schoenherr, J. M\"uller, L. K\"ohler, A. Rosch, N. Kanazawa, Y. Tokura, M. Garst, and D. Meier, Nat. Phys. \textbf{14}, 465 (2018), \href{https://doi.org/10.1038/s41567-018-0056-5}{doi:10.1038/s41567-018-0056-5}. % TODO: title
+\bibitem{Schoenherr2018} P. Schoenherr, J. M\"uller, L. K\"ohler, A. Rosch, N. Kanazawa, Y. Tokura, M. Garst, and D. Meier, Topological domain walls in helimagnets, Nat. Phys. \textbf{14}, 465 (2018), \href{https://doi.org/10.1038/s41567-018-0056-5}{doi:10.1038/s41567-018-0056-5}.
 \bibitem{Miyake2020} M. Miyake and M. Mochizuki, Creation of nanometric magnetic skyrmions by global application of circularly polarized microwave magnetic field, Phys. Rev. B \textbf{101}, 094419 (2020), \href{https://doi.org/10.1103/PhysRevB.101.094419}{doi:10.1103/PhysRevB.101.094419}.
-\bibitem{DemirVatansever2026} Z. Demir Vatansever \emph{et al.} (2026), \href{https://doi.org/10.1103/jn9y-yfcw}{doi:10.1103/jn9y-yfcw}. % TODO: full entry
+\bibitem{DemirVatansever2026} Z. Demir Vatansever, E. Vatansever, A. Vasilopoulos, N. G. Fytas, and A. Berger, Dynamically reentrant skyrmion phase in oscillating magnetic fields, Phys. Rev. Lett. \textbf{137}, 026703 (2026), \href{https://doi.org/10.1103/jn9y-yfcw}{doi:10.1103/jn9y-yfcw}.
 \bibitem{Laliena2016} V. Laliena, J. Campo, J.-I. Kishine, A. S. Ovchinnikov, Y. Togawa, Y. Kousaka, and K. Inoue, Incommensurate-commensurate transitions in the monoaxial chiral helimagnet driven by the magnetic field, Phys. Rev. B \textbf{93}, 134424 (2016), \href{https://doi.org/10.1103/PhysRevB.93.134424}{doi:10.1103/PhysRevB.93.134424}.
 \bibitem{Masaki2020} Y. Masaki, Instabilities in monoaxial chiral magnets under a tilted magnetic field, Phys. Rev. B \textbf{101}, 214424 (2020), \href{https://doi.org/10.1103/PhysRevB.101.214424}{doi:10.1103/PhysRevB.101.214424}.
 \bibitem{Mueller2016} J. M\"uller, A. Rosch, and M. Garst, Edge instabilities and skyrmion creation in magnetic layers, New J. Phys. \textbf{18}, 065006 (2016), \href{https://doi.org/10.1088/1367-2630/18/6/065006}{doi:10.1088/1367-2630/18/6/065006}.
