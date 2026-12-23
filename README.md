@@ -102,3 +102,10 @@ MIT.
 - Slow drive with w/alpha = 0.2 H_D: stripes at 0.70 H_D and the uniform state at 0.75 and 0.80 H_D for both values of alpha, as for alpha = 0.1. The field at which the stripes are destroyed does not depend on alpha.
 - At equal w/alpha the end states agree with alpha = 0.1 exactly for w/alpha = 0.5 H_D (Q at 0.75 H_D only) and within one amplitude step (0.05 H_D) for w/alpha = 1 and 2 H_D.
 - Sign of Q: 22 of 24 Q runs have Q > 0; the two with Q = -1 are at alpha = 0.05, w = 0.05 H_D. The symmetry fixes how Q changes when the handedness is reversed, not the sign of each run.
+
+### Selection rules with diagonal stripes (`scripts/run_selection_rules_diag.py`, `scripts/run_antisymmetry.py`)
+
+- 18 drive conditions, 112 runs (`data/selection_rules_diag.csv`, per run in `data/selection_rules_diag_runs.csv`); alpha = 0.1, w = 0.5 H_D unless stated.
+- From stripes: Q = 0 in 6 of 6 runs with no drive and with linear drives along z (0.8, 1.2 H_D), along q and along the stripes (0.9 H_D). Circular drive 0.9 H_D: +8.49 +- 0.33 and -8.78 +- 0.33 for the two handednesses.
+- From random spins: no drive -0.33 +- 0.92; linear z -0.72 +- 0.48; static field +-0.35 H_D: -5.33 +- 0.92 and +6.17 +- 0.95; bias plus AC and its mirror partner: -5.17 +- 0.48 and +6.67 +- 0.88; circular: +8.71 +- 0.36 and -8.92 +- 0.41.
+- Antisymmetry where single runs have either sign (alpha = 0.05, w = 0.05 H_D, h0 = 0.80 H_D, 32 seeds, exact mirror pair): +2.30 +- 0.22 and -1.73 +- 0.25, sum +0.57 +- 0.34 (1.7 standard errors); Q_final has the majority sign in 29 and 26 of 32 runs (`data/selection_rules_diag_mirror.csv`).

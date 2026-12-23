@@ -23,7 +23,7 @@ One claim: when a uniform oscillating field creates a net skyrmion number Q from
 | SM | Long-wavelength instability without Q, lattice anisotropy, run-length dependence | data available |
 
 ## Calculations still needed
-1. Task A (selection rules) with diagonal stripes
+1. Task A (selection rules) with diagonal stripes: done, see data/selection_rules_diag*.csv
 2. Fold field on the diagonal lattice and at lam0 = 64 (continuum limit)
 3. Lower edge from the zero of the growth rate; denser phase diagram
 4. Damping dependence (alpha = 0.05, 0.2): done at 3 seeds, see data/alpha_dependence.csv; state the sign rule as an antisymmetry under reversal of handedness, with the sign statistics per alpha
