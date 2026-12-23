@@ -109,3 +109,8 @@ MIT.
 - From stripes: Q = 0 in 6 of 6 runs with no drive and with linear drives along z (0.8, 1.2 H_D), along q and along the stripes (0.9 H_D). Circular drive 0.9 H_D: +8.49 +- 0.33 and -8.78 +- 0.33 for the two handednesses.
 - From random spins: no drive -0.33 +- 0.92; linear z -0.72 +- 0.48; static field +-0.35 H_D: -5.33 +- 0.92 and +6.17 +- 0.95; bias plus AC and its mirror partner: -5.17 +- 0.48 and +6.67 +- 0.88; circular: +8.71 +- 0.36 and -8.92 +- 0.41.
 - Antisymmetry where single runs have either sign (alpha = 0.05, w = 0.05 H_D, h0 = 0.80 H_D, 32 seeds, exact mirror pair): +2.30 +- 0.22 and -1.73 +- 0.25, sum +0.57 +- 0.34 (1.7 standard errors); Q_final has the majority sign in 29 and 26 of 32 runs (`data/selection_rules_diag_mirror.csv`).
+
+### Continuum limit of the fold field (`scripts/fold_continuum.py`)
+
+- Minimum of h_fold over the field angle, field step 0.005 H_D: 0.715 (wavelength 16), 0.740 (32), 0.745 (64) H_D for axis stripes, at psi = 35-45 deg; extrapolation 0.7475 - 8.3 / wavelength^2, i.e. 0.747 H_D in the continuum with a resolution of 0.005 H_D (`data/fold_continuum.csv`).
+- Diagonal stripes with period L in u = x + y give the same values as axis stripes of wavelength L (0.740 for L = 32, 0.745 for L = 64): the 1D reduction is the same chain, so this is a consistency check and not an independent one. For the 2D runs (diagonal, L = 32) the fold field is 0.740 H_D.
