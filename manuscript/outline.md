@@ -19,7 +19,7 @@ One claim: when a uniform oscillating field creates a net skyrmion number Q from
 | 2 | Selection rules: <Q> per drive | recompute with diagonal stripes |
 | 3 | Uniform rotating state: m_z and decay rate, prediction vs measurement | data in data/stage2_uniform.csv; recompute with diagonal stripes |
 | 4 | Fold of the stripe state: loop schematic and h_fold(psi) | draft figures/fold_field.png |
-| 5 | Dynamical phase diagram in (omega/alpha, h0) with the sign of Q | draft figures/phase_diagram.png |
+| 5 | Dynamical phase diagram in (omega/alpha, h0) with the sign of Q | draft figures/phase_diagram.png from data/phase_diagram_ramp.csv (ramped drive) |
 | SM | Long-wavelength instability without Q, lattice anisotropy, run-length dependence | data available |
 
 ## Calculations still needed

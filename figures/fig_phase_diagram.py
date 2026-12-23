@@ -1,5 +1,5 @@
 """End state of diagonal stripes under a circular drive in the 128 x 128 box (alpha = 0.1).
-Reads data/phase_diagram.csv. Usage: python figures/fig_phase_diagram.py   (writes figures/phase_diagram.png)
+Reads data/phase_diagram_ramp.csv (drive amplitude raised over two periods). Usage: python figures/fig_phase_diagram.py   (writes figures/phase_diagram.png)
 """
 from pathlib import Path
 import matplotlib
@@ -11,7 +11,7 @@ import pandas as pd
 root = Path(__file__).resolve().parent.parent
 plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "xtick.labelsize": 7, "ytick.labelsize": 7,
                      "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 400, "savefig.bbox": "tight", "axes.titlelocation": "left"})
-d = pd.read_csv(root / "data" / "phase_diagram.csv")
+d = pd.read_csv(root / "data" / "phase_diagram_ramp.csv")
 d["state"] = np.where(d.n_Q == d.n_runs, "Q", np.where(d.n_uniform == d.n_runs, "uniform", np.where(d.n_stripes == d.n_runs, "stripes", "mixed")))
 xs = {v: i for i, v in enumerate(sorted(d.w_over_alpha_HD.unique()))}; d["x"] = d.w_over_alpha_HD.map(xs)
 s = d[d.state == "stripes"]; q = d[d.state == "Q"]; u = d[d.state == "uniform"]
