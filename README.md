@@ -142,3 +142,9 @@ MIT.
 - Both seeds agree at all 45 points. Q band (h0 / H_D): 0.75 at w = 0.05; 0.80-0.85 at 0.1; 0.85-0.95 at 0.2; 0.75-1.10 at 0.5; 0.85-1.20 at 1.0. The top of the band rises with w at every step: 0.75-0.80, 0.85-0.90, 0.95-1.00, 1.10-1.20, above 1.20 H_D.
 - Against the sudden switch-on: the island at w = 0.05, h0 = 1.10 H_D is gone; (w = 0.2, 1.00) and (w = 0.5, 1.20) are now uniform; the other 42 points are unchanged.
 - No Q below 0.75 H_D; Q > 0 in all 38 runs with Q. The lower edge at w = 0.5 H_D (0.70-0.75) still lies below those at 0.2 and 1.0 H_D (0.80-0.85).
+
+## Equilibrium line versus fold field
+`python scripts/equilibrium_line.py` writes `equilibrium_line.csv` (about 6 min on 2 cores): the field at which the modulated state, minimised over its period, has the energy of the uniform state, on the lam0 = 32 chain. `data/equilibrium_vs_fold.csv` joins it with `data/stripe_fold_field_lam32.csv`. The fold field lies above the equilibrium field wherever the transition is discontinuous (psi <= 70 deg).
+
+## Manuscript
+`manuscript/paper1.tex` (REVTeX 4.2), first draft.

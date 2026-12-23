@@ -1,0 +1,180 @@
+% Paper I, first draft (2026-12-23). Numbers are taken from data/*.csv of this repository; the file is named at each number.
+% Open items are marked TODO. Background citations in the introduction are still to be added: only papers read in the original are cited.
+\documentclass[aps,prb,twocolumn,superscriptaddress,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,bm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\graphicspath{{../figures/}{figures/}}
+\newcommand{\HD}{H_{\mathrm D}}
+\newcommand{\hfold}{h_{\mathrm{fold}}}
+\newcommand{\heq}{h_{\mathrm{eq}}}
+\newcommand{\vm}{\bm m}
+\newcommand{\vn}{\bm n}
+
+\begin{document}
+\title{Drive symmetry and the metastability limit of the stripe state: selection rules for skyrmion creation by uniform oscillating fields in chiral magnets}
+\author{Changyeon Won}
+\email{cywon@khu.ac.kr}
+\affiliation{Department of Physics, Kyung Hee University, Seoul, Republic of Korea}
+\date{\today}
+
+\begin{abstract}
+A spatially uniform oscillating magnetic field can turn the stripe state of a two-dimensional chiral magnet into a texture with a net skyrmion number $Q$. We ask which drives can do this and where. The symmetry group of the damped Landau--Lifshitz--Gilbert equation gives selection rules: for a linearly polarized field the ensemble mean of $Q$ vanishes, and for a circularly polarized in-plane field it reverses sign with the handedness of the drive. Simulations confirm both rules. For the circular drive we show that the uniform rotating state is linearly stable at every amplitude, so that $Q$ is not created by an instability of that state; it is created when the stripe state is destroyed. In a static in-plane field at an angle $\psi$ to the wave vector, the stripe state of fixed period ceases to exist at a field $\hfold(\psi)$, the metastability limit that belongs to the known discontinuous transition of the monoaxial chiral helimagnet in a tilted field. Its minimum, $0.75\,\HD$ near $\psi = 40^\circ$, is a lower bound for the creation of $Q$ by a rotating field: in $128\times128$ simulations $Q$ appears only at amplitudes of $0.75\,\HD$ or more, in a band whose upper edge rises with $\omega/\alpha$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+% TODO: background citations (skyrmion lattices, helical ground state, creation methods) to be added after they are read in the original.
+In a two-dimensional magnet with exchange stiffness $A$ and interfacial Dzyaloshinskii--Moriya (DM) coupling $D$, the ground state at zero field is a cycloid of wave number $q_0 = D/2A$, seen in images as stripes. The ends of broken stripes are merons with skyrmion number $1/2$ \cite{Ezawa2011}, and a dislocation of the stripe pattern with a Burgers vector of one wavelength carries $Q=\pm 1/2$ \cite{Schoenherr2018}. A stripe pattern can therefore gain a net skyrmion number only through events that create such defects with a preferred sign. An equilibrium route is a static field perpendicular to the film. Here we ask what a spatially uniform, time-periodic field can do without any static field.
+
+Two earlier results frame the question. First, a circularly polarized in-plane field acts in the co-rotating frame as a static field with a component $-\omega$ along the rotation axis, and it was used to create skyrmions from the field-polarized state \cite{Miyake2020}. In that work a static perpendicular field was present, a uniform system gave no skyrmions, and holes in the sample were needed to focus spin waves. Second, a square-wave perpendicular field added to a static bias changes the mean skyrmion number of a lattice model \cite{DemirVatansever2026}. Neither work states what the symmetry of the drive alone allows, and neither starts from the stripe state at zero bias.
+
+We give three results. (i) Selection rules for the ensemble mean of $Q$ follow from the symmetry group of the damped equation of motion (Sec.~\ref{sec:sym}). (ii) Under a circular drive the uniform rotating state is linearly stable at all amplitudes, although modes grow during part of each period when the effective field is below $\HD = D^2/2A$ (Sec.~\ref{sec:uniform}). (iii) The stripe state of fixed period has a metastability limit $\hfold(\psi)$ in a static oblique in-plane field (Sec.~\ref{sec:fold}), and this limit bounds from below the amplitude at which a rotating field creates $Q$ (Sec.~\ref{sec:phase}). The static problem behind (iii) is the monoaxial chiral helimagnet in a tilted field, whose equilibrium phase diagram is known \cite{Laliena2016,Masaki2020}; what we add is the metastability limit of the fixed-period state and its role in the driven problem.
+
+\section{Model and symmetry}\label{sec:sym}
+\subsection{Model}
+We use unit vectors $\vm_i$ on a square lattice with
+\begin{align}
+E ={}& -J\sum_{\langle ij\rangle}\vm_i\cdot\vm_j
+ + D\sum_i\big[(\vm_i\times\vm_{i+\hat x})\cdot\hat y-(\vm_i\times\vm_{i+\hat y})\cdot\hat x\big]\nonumber\\
+ &-\bm h(t)\cdot\sum_i\vm_i ,\label{eq:E}
+\end{align}
+whose continuum limit is $E=\int d^2r\,\{A(\nabla\vm)^2+D[m_z\nabla\!\cdot\!\vm-(\vm\cdot\nabla)m_z]-\bm h\cdot\vm\}$ with $A=J/2$ in lattice units. There is no anisotropy and no static field. Fields are measured in units of $\HD=D^2/2A$, which is $D^2/J$ on the lattice. The dynamics is
+\begin{equation}
+\dot{\vm}=-\vm\times\bm H+\alpha\,\vm\times\dot{\vm},\qquad \bm H=-\partial E/\partial\vm ,\label{eq:llg}
+\end{equation}
+integrated in its explicit (Landau--Lifshitz) form. The skyrmion number $Q$ is computed from the solid angles of the lattice triangles.
+
+On the square lattice an axis-aligned cycloid has a higher energy per site, $-J-\sqrt{J^2+D^2}$, than a diagonal one, $-2\sqrt{J^2+D^2/2}$; the difference is $D^4/16J^3$ to leading order. An axis-aligned stripe state is therefore unstable at long wavelength even at zero field (Supplemental Material). All dynamical results below use stripes along the lattice diagonal, $\bm q=(p,p)$ with $p=2\pi/32$, $D=\sqrt2\tan p=0.2813\,J$, wavelength $\lambda_0=22.6$ lattice constants, in periodic boxes of $64^2$ or $128^2$ sites.
+
+\subsection{Symmetry group and selection rules}
+Without a field, Eq.~\eqref{eq:llg} with the continuum energy is invariant under translations, time translations and the point group $C_{\infty v}$ acting on space and spin together ($C_{4v}$ on the lattice). Damping does not reduce this group; it removes time reversal. A vertical mirror $\sigma_v$ maps $Q\to-Q$, and rotations leave $Q$ unchanged. The magnetic field is an axial vector: $\sigma_v$ reverses its components in the mirror plane and keeps the component normal to it.
+
+Let $\langle Q\rangle$ be the mean of $Q$ over an ensemble of initial states and over one period in the stationary regime. If a symmetry operation $G$ of the driven equation maps the ensemble onto itself and maps $Q\to-Q$, then $\langle Q\rangle=0$. If $G$ maps one drive onto another, their $\langle Q\rangle$ are opposite. This gives:
+\begin{enumerate}
+\item \emph{Linear polarization}, $\bm h=h_0\hat e\cos\omega t$ with $\hat e$ in the plane or along $\hat z$. Take the mirror whose plane contains $\hat e$ (any vertical mirror if $\hat e=\hat z$). It reverses $\bm h$, and a shift by half a period restores it. With $G=\sigma_v T_{1/2}$, $\langle Q\rangle=0$.
+\item \emph{Linear polarization with a static perpendicular bias $H_z$}. $\sigma_v$ reverses $H_z$ and $h_z$ together, so $\langle Q\rangle(H_z,h_z)=-\langle Q\rangle(-H_z,-h_z)$, and $T_{1/2}$ removes the sign of $h_z$. The sign of $\langle Q\rangle$ is set by the bias.
+\item \emph{Circular polarization in the plane}, $\bm h=h_0(\cos\omega t,\pm\sin\omega t,0)$. $\sigma_v$ exchanges the two senses of rotation, so $\langle Q\rangle_+=-\langle Q\rangle_-$. No operation of the group maps one sense onto itself with $Q\to-Q$, so $\langle Q\rangle\neq0$ is allowed.
+\end{enumerate}
+Rule 3 is an antisymmetry of the mean. It does not fix the sign of $Q$ in a single run.
+
+\subsection{Numerical test}
+Table~\ref{tab:rules} lists $\langle Q\rangle$ in a $64^2$ box at $\alpha=0.1$, $\omega=0.5\,\HD$ (data/selection\_rules\_diag.csv). From random initial states, a linear drive along $z$ and no drive give means consistent with zero; static fields $\pm0.35\,\HD$ along $z$ and the two members of the mirror pair of rule 2 give opposite signs; the two circular drives give $+8.7\pm0.4$ and $-8.9\pm0.4$. From stripes, the linear drives leave the stripes intact at the amplitudes tested, so that $Q=0$ there is a weak test of rule 1; the circular drives give $+8.5\pm0.3$ and $-8.8\pm0.3$.
+
+Single runs can have either sign. At $\alpha=0.05$, $\omega=0.05\,\HD$, $h_0=0.80\,\HD$, with initial states that are exact mirror images of each other, 32 runs per sense give $+2.30\pm0.22$ and $-1.73\pm0.25$; the sum, $+0.57\pm0.34$, is $1.7$ standard errors from zero (data/selection\_rules\_diag\_mirror.csv).
+% TODO: about 100 seeds per sense for the final version.
+
+\begin{table}[b]
+\caption{Mean skyrmion number and its standard error over six runs, $64^2$ sites, $\alpha=0.1$, $\omega=0.5\,\HD$. Amplitudes in units of $\HD$.}\label{tab:rules}
+\begin{ruledtabular}
+\begin{tabular}{llr}
+Initial state & Drive & $\langle Q\rangle$\\ \hline
+Stripes & none & $0$\\
+Stripes & linear, $z$, $0.8$ and $1.2$ & $0$\\
+Stripes & linear, in plane, $0.9$ & $0$\\
+Stripes & circular $+$, $0.9$ & $+8.5\pm0.3$\\
+Stripes & circular $-$, $0.9$ & $-8.8\pm0.3$\\
+Random & none & $-0.3\pm0.9$\\
+Random & linear, $z$, $0.8$ & $-0.7\pm0.5$\\
+Random & static $+H_z$, $0.35$ & $-5.3\pm0.9$\\
+Random & static $-H_z$, $0.35$ & $+6.2\pm0.9$\\
+Random & bias $+H_z$ and $+h_z\cos\omega t$ & $-5.2\pm0.5$\\
+Random & bias $-H_z$ and $-h_z\cos\omega t$ & $+6.7\pm0.9$\\
+Random & circular $+$, $0.9$ & $+8.7\pm0.4$\\
+Random & circular $-$, $0.9$ & $-8.9\pm0.4$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Uniform rotating state}\label{sec:uniform}
+For the circular drive we write $\vm=R_z(\omega t)\vn$. Equation~\eqref{eq:llg} becomes
+\begin{equation}
+\dot{\vn}=-\vn\times(\bm H[\vn]+\bm B)+\alpha\,\vn\times\dot{\vn}+\alpha\omega\,\vn\times(\hat z\times\vn),\label{eq:rot}
+\end{equation}
+with $\bm B=(h_0,0,-\omega)$ and $\bm H[\vn]$ the exchange and DM field, which is invariant under the rotation. The problem is autonomous. The precession sees the static field $\bm B$ \cite{Miyake2020}. The damping sees only the laboratory field, which leaves the last term of Eq.~\eqref{eq:rot}: a damping-like torque that is not the gradient of an energy. The rotating-frame energy is therefore not a Lyapunov function, and the stationary states are not its minima.
+
+For $\alpha\ll1$ the uniform stationary state is $\vn_0=\bm B/B$, $B=\sqrt{h_0^2+\omega^2}$, so that $m_z=-\omega/B$, as in Ref.~\cite{Miyake2020}. We linearize around it in the laboratory frame. Only the component of the DM vector along $\vm_0(t)$ enters the quadratic energy, and a mode of wave vector $\bm k$ has the instantaneous growth rate
+\begin{align}
+r_{\bm k}(t)={}&\alpha'\Big[2D\sin\theta\,(\sin k_x\sin\omega t-\sin k_y\cos\omega t)\nonumber\\
+&-2J(2-\cos k_x-\cos k_y)-\frac{h_0^2}{B}\Big],\label{eq:rk}
+\end{align}
+with $\sin\theta=h_0/B$ and $\alpha'=\alpha/(1+\alpha^2)$. The DM term averages to zero over a period, so the mean rate is negative for every $\bm k$ and every $h_0>0$: the uniform rotating state is linearly stable. In the continuum limit the instantaneous rate is positive for some $\bm k$ if and only if $B<\HD$. Modes then grow during part of each period and decay during the rest, with a transient amplification whose exponent scales as $\alpha/\omega$.
+
+Simulations started from the uniform state with small noise decay at all 49 points of a map in $(\omega,h_0)$, 19 of which have $B<\HD$; the measured decay of the spin variance over the run agrees with Eq.~\eqref{eq:rk} within a factor $0.94$--$0.99$ in the exponent (data/stage2\_uniform.csv). At $h_0=0.3\,\HD$ the transient growth of the logarithm of the variance is $0.17$, $7.2$ and $17.7$ (saturated) for $\omega=0.02$, $0.01$ and $0.005\,\HD$, against predicted $0.62$, $7.8$ and $23.2$ (data/stage2\_traces.csv).
+% TODO: Fig. 3 from these two files.
+The region of drive parameters with $Q\neq0$ is thus bistable with the uniform state, and which state is reached depends on the history. The relevant question is when the stripe state is destroyed.
+
+\section{Metastability limit of the stripe state}\label{sec:fold}
+\subsection{Static problem and its relation to the monoaxial helimagnet}
+At low frequency the stripes follow a slowly rotating in-plane field, which at each instant makes an angle $\psi$ with $\bm q$. Consider therefore a static field $\bm h=h(\cos\psi\,\hat q+\sin\psi\,\hat s)$, with $\hat s=\hat z\times\hat q$ along the stripes, and a state that is uniform along $\hat s$. With $x$ the coordinate along $\hat q$ the DM term reduces to $D(m_z\partial_xm_x-m_x\partial_xm_z)$, which is a monoaxial DM coupling with axis $\hat s$. The static problem is the monoaxial chiral helimagnet without anisotropy in a tilted field: the component along the stripes is the field along the helical axis and the component along $\bm q$ is the field perpendicular to it. With lengths in units of $1/q_0$ the dimensionless field of Ref.~\cite{Laliena2016} equals $h/\HD$.
+
+For that model the transition from the modulated to the uniform state is continuous when the field is along the axis (the cone closes, at $h=\HD$ in the continuum) and when it is perpendicular (the period diverges, at $h=\pi^2\HD/16$, where the energy of a $2\pi$ wall vanishes \cite{Mueller2016}); at intermediate angles it is discontinuous, and the modulated state remains metastable above the transition \cite{Laliena2016,Masaki2020}.
+
+\subsection{Equilibrium line and metastability limit}
+We computed both fields on a chain along $\bm q$ with $\lambda_0=32$ sites (data/equilibrium\_vs\_fold.csv). The equilibrium field $\heq(\psi)$ is the field at which the energy of the modulated state, minimized over its period, equals that of the uniform state. The metastability limit $\hfold(\psi)$ is the field at which the state of fixed period $\lambda_0$, followed from zero field in steps of $0.01\,\HD$, ceases to exist.
+
+$\heq$ rises monotonically from $0.611\,\HD$ at $\psi=0$ to $0.990\,\HD$ at $\psi=90^\circ$; the continuum values at the two ends are $\pi^2/16=0.617$ and $1$. Just below $\heq$ the spin variance of the modulated state is between $0.52$ and $0.66$ for $\psi\le45^\circ$ and falls to $0.02$ at $\psi=70^\circ$ and to $10^{-3}$ from $75^\circ$ on: the transition is discontinuous at intermediate angles and continuous near the stripe direction, as in Ref.~\cite{Laliena2016}, with the tricritical point between $70^\circ$ and $75^\circ$ on this chain.
+
+$\hfold$ lies above $\heq$ wherever the transition is discontinuous. The difference is $0.43\,\HD$ at $\psi=5^\circ$, $0.065\,\HD$ at $40^\circ$ and $0.005\,\HD$ at $60^\circ$--$70^\circ$; from $75^\circ$ on the two agree within the field step. Unlike $\heq$, $\hfold$ is not monotonic: it exceeds $\HD$ near $\psi=0$, where the mirror symmetry protects the state, has a minimum of $0.74\,\HD$ at $\psi=40^\circ$--$45^\circ$, and rises to the saturation field at $90^\circ$. With a finer field step the minimum is $0.740\,\HD$ at $\lambda_0=32$ and $0.745\,\HD$ at $\lambda_0=64$, and it extrapolates to $0.748\,\HD$ in the continuum (data/fold\_continuum.csv). Between $\heq$ and $\hfold$ the stripes are metastable; a field that rotates through all angles can destroy them only if its amplitude exceeds the minimum of $\hfold$.
+
+\subsection{Why the state folds}
+The stripe state traces a closed loop on the spin sphere. A loop on $S^2$ is not protected by topology, since $\pi_1(S^2)=0$: it can be contracted to the point $\vm\parallel\bm h$ without unwinding. At $\psi=0$ the mirror that contains $\bm q$ and $\hat z$ confines the loop to a great circle, on which the winding is protected, and the state ends only when the period diverges. For $\psi\neq0$ the loop tilts toward the field and shrinks; at $\hfold$ the tilted loop loses its stability and collapses.
+
+A two-parameter ansatz reproduces this. Take a circle of opening angle $\rho$ about an axis $\hat a=(\sin\tau,\cos\tau,0)$ in the basis $(\hat q,\hat s,\hat z)$,
+\begin{equation}
+\vm(x)=\hat a\cos\rho+\sin\rho\,[\hat e_1\cos qx+\hat z\sin qx],
+\end{equation}
+with $\hat e_1\perp\hat a$ in the plane and $q$ fixed at $q_0$. With $b=h/\HD$ the energy per unit length, in units of $\HD$, is
+\begin{equation}
+\varepsilon(\rho,\tau)=\sin^2\!\rho\,(1-2\cos\tau)-2b\cos\rho\,\sin(\psi+\tau).
+\end{equation}
+Minimizing over $\rho$ gives $\cos\rho=b\sin(\psi+\tau)/(2\cos\tau-1)$, and the stationary points satisfy
+\begin{equation}
+b^2=\frac{\sin\tau\,(2\cos\tau-1)^2}{\sin(\psi+\tau)\,[\cos\psi+\cos(\psi+\tau)(\cos\tau-1)]}.
+\end{equation}
+At small field the axis tilts by $\tau\simeq(b^2/2)\sin2\psi$. The fold is the first maximum of $b(\tau)$. The ansatz gives a fold for $\psi\lesssim67^\circ$ and a continuous end above, with a minimum of $0.65\,\HD$ at $\psi=34^\circ$; adding the second-order distortion of the circle, $-b^2\cos^2(\psi+\tau)/(2-\cos^2\!\rho)$, raises the minimum to $0.74\,\HD$ at $\psi=30$--$35^\circ$ (data/fold\_circle\_ansatz\_distorted.csv). The difference from the lattice result is between $-0.14$ and $+0.06\,\HD$ over all angles.
+% TODO: closed form for h_fold(psi); Fig. 4 = loop schematic + h_fold, h_eq and ansatz versus psi.
+
+\section{Dynamical phase diagram}\label{sec:phase}
+We now drive diagonal stripes with $\bm h=h_0(\cos\omega t,\sin\omega t,0)$ in a $128^2$ box at $\alpha=0.1$. The amplitude is ramped up linearly over two periods and then held; runs last 6500 time units, and each point has two seeds. With a sudden switch-on an isolated point with $Q\neq0$ appears at $\omega=0.05\,\HD$, $h_0=1.10\,\HD$; it is absent with the ramp and when the field is switched on along $\bm q$ or along the stripes, so we attribute it to the quench (data/island.csv).
+
+Three end states occur (Fig.~\ref{fig:phase}): intact stripes, a texture with $Q\neq0$, and the uniform rotating state. Both seeds agree at all 45 points. With increasing amplitude the order is always stripes, $Q$, uniform. The band with $Q\neq0$ covers $h_0/\HD=0.75$ at $\omega/\alpha=0.5\,\HD$; $0.80$--$0.85$ at $1$; $0.85$--$0.95$ at $2$; $0.75$--$1.10$ at $5$; and $0.85$--$1.20$ at $10$, where its upper edge lies beyond the largest amplitude used (data/phase\_diagram\_ramp.csv). All runs with $Q\neq0$ have $Q>0$ for this sense of rotation.
+
+Three observations organize the diagram.
+
+\emph{Lower bound.} No run has $Q\neq0$ below $0.75\,\HD$, the minimum of $\hfold$. In the slow limit the correspondence is direct: at $\omega=0.02\,\HD$ in a $64^2$ box the stripes survive at $h_0=0.65$ and $0.70\,\HD$ and are destroyed at $0.75\,\HD$ (data/slow\_drive.csv). At higher frequency the stripes survive above $\hfold$, because the field passes the dangerous angles too quickly for the collapse to complete, and the lower edge of the band is not monotonic in $\omega/\alpha$: at $\omega/\alpha=5\,\HD$ it lies at $0.70$--$0.75\,\HD$, below its neighbours at $0.80$--$0.85\,\HD$. We have no explanation for this. The fold field is a lower bound, not the edge of the band.
+
+\emph{Destruction without $Q$.} Above the fold the stripes are destroyed, but the end state is the uniform rotating state unless the drive is in the band. In the slow limit the end state is uniform in 8 of 8 runs at $h_0=0.80$ and $1.00\,\HD$ and in 7 of 8 at $0.90\,\HD$ (data/followup\_slow.csv). This is consistent with Sec.~\ref{sec:uniform}: the uniform state is stable, and the texture with $Q$ is a second attractor that is reached only when the collapse of the stripes is incomplete over a period.
+
+\emph{Scaling with $\omega/\alpha$.} Runs at $\alpha=0.05$ and $0.2$ give the same end states as $\alpha=0.1$ at equal $\omega/\alpha$: exactly at $\omega/\alpha=0.5\,\HD$ and within one amplitude step at $1$ and $2\,\HD$ (data/alpha\_dependence.csv). The upper edge of the band rises monotonically with $\omega/\alpha$. We have not derived this dependence.
+
+The magnitude of $Q$ is not a property of the drive alone. $Q$ per squared wavelength is lower in the $128^2$ box than in the $64^2$ box at slow drive, and at $\omega=0.2\,\HD$, $h_0=0.85\,\HD$ a run that still shows stripes after 6500 time units reaches $Q\neq0$ later (data/box\_size\_runs.csv, data/followup\_long.csv). The lower edges quoted above are therefore upper bounds. Once formed, the texture with $Q$ persists: 12 of 12 runs keep $Q\neq0$ to 26000 time units.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{phase_diagram.png}
+\caption{End state after 6500 time units for diagonal stripes driven by a circularly polarized in-plane field, $128^2$ sites, $\alpha=0.1$, two seeds per point, amplitude ramped over two periods. Data: data/phase\_diagram\_ramp.csv.}\label{fig:phase}
+\end{figure}
+
+\section{Discussion}\label{sec:disc}
+The selection rules use only the symmetry group of the damped equation and the transformation of $Q$ and of an axial vector. They hold for any model with the same group, including anisotropy with a perpendicular axis and dipolar coupling in a film. They fail when the group is reduced: an in-plane anisotropy or a tilted static field removes mirrors, and then a linear drive may give $\langle Q\rangle\neq0$.
+
+The creation of $Q$ found here differs from that of Ref.~\cite{Miyake2020} in three respects: there is no static field, the system is uniform, and the initial state is the stripe state, whose destruction, not an instability of the uniform state, supplies the defects. The sign rule explains why a rotating field can select a sign without a bias: it is the only one of the drives considered whose symmetry group contains no operation that reverses $Q$.
+
+Our boxes are periodic. With open edges the field-polarized state becomes unstable at the edge at $0.41\,\HD$ for a perpendicular field \cite{Mueller2016}, and edges may likewise lower the fields at which the stripe state is destroyed. In-plane anisotropy changes the equilibrium textures themselves \cite{Lin2015} and is outside the present model.
+
+Open points are the lower edge of the band, in particular its minimum near $\omega/\alpha=5\,\HD$, the dependence of the upper edge on $\omega/\alpha$, and a closed form for $\hfold(\psi)$. The motion of single dislocations under these drives is left to a separate paper.
+
+\begin{acknowledgments}
+% TODO
+\end{acknowledgments}
+
+\begin{thebibliography}{9}
+\bibitem{Ezawa2011} M. Ezawa, Compact merons and skyrmions in thin chiral magnetic films, Phys. Rev. B \textbf{83}, 100408(R) (2011), \href{https://doi.org/10.1103/PhysRevB.83.100408}{doi:10.1103/PhysRevB.83.100408}.
+\bibitem{Schoenherr2018} P. Schoenherr, J. M\"uller, L. K\"ohler, A. Rosch, N. Kanazawa, Y. Tokura, M. Garst, and D. Meier, Nat. Phys. \textbf{14}, 465 (2018), \href{https://doi.org/10.1038/s41567-018-0056-5}{doi:10.1038/s41567-018-0056-5}. % TODO: title
+\bibitem{Miyake2020} M. Miyake and M. Mochizuki, Creation of nanometric magnetic skyrmions by global application of circularly polarized microwave magnetic field, Phys. Rev. B \textbf{101}, 094419 (2020), \href{https://doi.org/10.1103/PhysRevB.101.094419}{doi:10.1103/PhysRevB.101.094419}.
+\bibitem{DemirVatansever2026} Z. Demir Vatansever \emph{et al.} (2026), \href{https://doi.org/10.1103/jn9y-yfcw}{doi:10.1103/jn9y-yfcw}. % TODO: full entry
+\bibitem{Laliena2016} V. Laliena, J. Campo, J.-I. Kishine, A. S. Ovchinnikov, Y. Togawa, Y. Kousaka, and K. Inoue, Incommensurate-commensurate transitions in the monoaxial chiral helimagnet driven by the magnetic field, Phys. Rev. B \textbf{93}, 134424 (2016), \href{https://doi.org/10.1103/PhysRevB.93.134424}{doi:10.1103/PhysRevB.93.134424}.
+\bibitem{Masaki2020} Y. Masaki, Instabilities in monoaxial chiral magnets under a tilted magnetic field, Phys. Rev. B \textbf{101}, 214424 (2020), \href{https://doi.org/10.1103/PhysRevB.101.214424}{doi:10.1103/PhysRevB.101.214424}.
+\bibitem{Mueller2016} J. M\"uller, A. Rosch, and M. Garst, Edge instabilities and skyrmion creation in magnetic layers, New J. Phys. \textbf{18}, 065006 (2016), \href{https://doi.org/10.1088/1367-2630/18/6/065006}{doi:10.1088/1367-2630/18/6/065006}.
+\bibitem{Lin2015} S.-Z. Lin, A. Saxena, and C. D. Batista, Skyrmion fractionalization and merons in chiral magnets with easy-plane anisotropy, Phys. Rev. B \textbf{91}, 224407 (2015), \href{https://doi.org/10.1103/PhysRevB.91.224407}{doi:10.1103/PhysRevB.91.224407}.
+\end{thebibliography}
+\end{document}

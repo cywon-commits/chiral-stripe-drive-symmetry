@@ -29,7 +29,7 @@ One claim: when a uniform oscillating field creates a net skyrmion number Q from
 4. Damping dependence (alpha = 0.05, 0.2): done at 3 seeds, see data/alpha_dependence.csv; state the sign rule as an antisymmetry under reversal of handedness, with the sign statistics per alpha
 5. Box-size dependence (N = 128): done at 12 points, see data/box_size_runs.csv; use N = 128 for the final phase diagram
 6. References: 9 of 14 read in the original (arXiv versions) on 2026-12-23; not read in full: Toner 1981, Stein 1978, Milde 2013, Fajans 2001, Shimizu 2026 (Paper I does not rest on them)
-7. Compare h_fold(psi) with the equilibrium transition line of Laliena et al. 2016 (zero anisotropy, their Fig. 2b); h_fold must lie above it at every angle: open
+7. Compare h_fold(psi) with the equilibrium transition line of Laliena et al. 2016 (zero anisotropy, their Fig. 2b); done on the lam0 = 32 chain (scripts/equilibrium_line.py, data/equilibrium_vs_fold.csv): h_fold - h_eq = 0.43, 0.065, 0.005 H_D at psi = 5, 40, 60-70 deg; equal within the 0.01 step from 75 deg on (continuous end). Reading the numbers off Laliena Fig. 2b: open
 
 ## Decisions
 - Dislocation velocity sign structure (Task B) is not part of Paper I; it moves to Paper II or III.
@@ -39,3 +39,6 @@ One claim: when a uniform oscillating field creates a net skyrmion number Q from
 - Miyake and Mochizuki, PRB 101, 094419 (2020), doi:10.1103/PhysRevB.101.094419: rotating-frame field (h0, 0, -omega) and the m_z of the uniform state are derived there (their Eqs. 9 and 17). They start from the field-polarized state with a static perpendicular field, find no skyrmions in a uniform system and need two rectangular holes. Cite for the rotating frame; new here: no bias field, no holes, start from stripes; damping-like torque; linear stability of the uniform rotating state; selection rules.
 - Laliena et al., PRB 93, 134424 (2016), doi:10.1103/PhysRevB.93.134424, and Masaki, PRB 101, 214424 (2020), doi:10.1103/PhysRevB.101.214424: the y-uniform stripe problem is the monoaxial chiral helimagnet with zero anisotropy in a tilted field (DM axis = stripe direction; their dimensionless field = h/H_D). The equilibrium transition to the uniform state is continuous near the two axes and discontinuous at intermediate angles. Section 4 must present h_fold(psi) as the metastability limit of the fixed-period stripe state that belongs to this known discontinuous transition, not as a new transition. New here: the curve h_fold(psi), the circle ansatz, and that it bounds dynamic Q creation from below.
 - Mueller, Rosch and Garst, New J. Phys. 18, 065006 (2016), doi:10.1088/1367-2630/18/6/065006: kink energy vanishes at h = pi^2/16 (their Eq. 16), same as our h_c; with open edges the field-polarized state is unstable at the edge below 0.4067 H_D. Our boxes are periodic; mention in the discussion.
+
+## Draft
+manuscript/paper1.tex (REVTeX 4.2), first draft 2026-12-23. Figures 1-4 still to draw; Fig. 5 = figures/phase_diagram.png.
