@@ -129,3 +129,9 @@ MIT.
 - Both seeds agree at all 45 points. Q band (h0 / H_D): 0.75 at w = 0.05; 0.80-0.85 at 0.1; 0.85-1.00 at 0.2; 0.75-1.20 at 0.5; 0.85-1.20 at 1.0. Stripes below, the uniform rotating state above where the band ends inside the range.
 - No Q below 0.75 H_D (fold field 0.740 H_D); all 44 runs with Q have Q > 0.
 - Not explained: Q at w = 0.05 H_D, h0 = 1.10 H_D between uniform points at 1.00 and 1.20 H_D; the lower edge at w = 0.5 H_D lies below those at 0.2 and 1.0 H_D.
+
+### The high-amplitude Q island and the switch-on protocol (`scripts/run_island.py`, `scripts/run_band_protocols.py`)
+
+- `llg_drive` takes CSDS_RAMP (a time): the oscillating part is multiplied by min(1, t / CSDS_RAMP).
+- Island at w = 0.05 H_D (N = 64, 4 seeds, `data/island.csv`): with the field switched on at full amplitude along x (45 deg from q) Q remains in 3 of 4 runs at h0 = 1.10 H_D and in none at 1.00, 1.05, 1.15, 1.20 H_D; |Q| reaches 6 within the first quarter period. With a ramp over two periods, or switched on along q or along the stripes, all runs at all five amplitudes end uniform and Q never appears. At w = 0.02 H_D, 0.90 H_D: Q = 1 appears briefly in 2 of 4 sudden runs, none with the ramp. The island is produced by the sudden switch-on at the oblique angle.
+- Q band against the protocol (5 points, 3 protocols, 3 seeds, `data/band_protocols_runs.csv`): Q in 44 of 45 runs (one uniform run at w = 0.1, h0 = 0.80 H_D with the ramp). One ramp run at w = 0.05, 0.75 H_D ends with Q = -1, the first negative value at alpha = 0.1.

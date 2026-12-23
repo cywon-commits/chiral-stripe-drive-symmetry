@@ -29,3 +29,7 @@ One claim: when a uniform oscillating field creates a net skyrmion number Q from
 4. Damping dependence (alpha = 0.05, 0.2): done at 3 seeds, see data/alpha_dependence.csv; state the sign rule as an antisymmetry under reversal of handedness, with the sign statistics per alpha
 5. Box-size dependence (N = 128): done at 12 points, see data/box_size_runs.csv; use N = 128 for the final phase diagram
 6. Read the 14 references not yet read in full
+
+## Decisions
+- Dislocation velocity sign structure (Task B) is not part of Paper I; it moves to Paper II or III.
+- Final runs for Fig. 5 should switch the drive on with a ramp (two periods): the Q island at w = 0.05, h0 = 1.10 H_D is produced by the sudden switch-on; the Q band does not depend on the protocol (data/island.csv, data/band_protocols_runs.csv).

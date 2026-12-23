@@ -10,6 +10,7 @@
  * summed over x and spin components) is written there at t = 0 and after every whole period. CSDS_NOISE overrides the
  * noise amplitude of init = 1 and 4. With CSDS_DIAG set, the Fourier components are taken along the lines
  * (c + j, -j), i.e. along diagonal stripes; the wavenumber is then 2 pi n / (N sqrt 2).
+ * If CSDS_RAMP is set to a time, the oscillating part A cos + B sin is multiplied by min(1, t / CSDS_RAMP).
  * usage: llg_drive N D alpha dt w nper navg seed init  Hsx Hsy Hsz  Ax Ay Az  Bx By Bz
  *   init = 0: random spins; init = 1: stripes (q along x, tan q = D) plus noise 1e-3;
  *   init = 3: uniform state along (Ax, 0, -w) plus noise 1e-4 (stability test of the uniform rotating state);
@@ -104,6 +105,7 @@ int main(int argc, char **argv) {
   if (init == 2) { FILE *f = fopen("init.bin", "rb"); if (!f) return 2; for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) for (int k = 0; k < 3; k++) if (fread(&m[k][IDX(i, j)], 8, 1, f) != 1) return 2; fclose(f); }
   double T = 2 * M_PI / w; int spp = (int)ceil(T / dt); spp += (NS - spp % NS) % NS; dt = T / spp; /* steps per period, multiple of NS */
   double qs = 0, qss = 0, qmin = 1e9, qmax = -1e9, mzs = 0, angmax = 0, qfin = 0, vfirst = -1, vlast = 0, vmax = 0; long cnt = 0;
+  double ramp = getenv("CSDS_RAMP") ? atof(getenv("CSDS_RAMP")) : 0;
   FILE *ys = getenv("CSDS_YSPEC") ? fopen(getenv("CSDS_YSPEC"), "w") : NULL;
   if (ys) yspec(ys, 0.0, m);
   FILE *tr = getenv("CSDS_TRACE") ? fopen(getenv("CSDS_TRACE"), "w") : NULL;
@@ -111,9 +113,10 @@ int main(int argc, char **argv) {
   for (long step = 0; step < (long)nper * spp; step++) {
     double tt = step * dt, h1[3], h2[3], h3[3];
     for (int k = 0; k < 3; k++) {
-      h1[k] = Hs[k] + A[k] * cos(w * tt) + B[k] * sin(w * tt);
-      h2[k] = Hs[k] + A[k] * cos(w * (tt + 0.5 * dt)) + B[k] * sin(w * (tt + 0.5 * dt));
-      h3[k] = Hs[k] + A[k] * cos(w * (tt + dt)) + B[k] * sin(w * (tt + dt));
+      double f1 = ramp > 0 && tt < ramp ? tt / ramp : 1, f2 = ramp > 0 && tt + 0.5 * dt < ramp ? (tt + 0.5 * dt) / ramp : 1, f3 = ramp > 0 && tt + dt < ramp ? (tt + dt) / ramp : 1;
+      h1[k] = Hs[k] + f1 * (A[k] * cos(w * tt) + B[k] * sin(w * tt));
+      h2[k] = Hs[k] + f2 * (A[k] * cos(w * (tt + 0.5 * dt)) + B[k] * sin(w * (tt + 0.5 * dt)));
+      h3[k] = Hs[k] + f3 * (A[k] * cos(w * (tt + dt)) + B[k] * sin(w * (tt + dt)));
     }
     rhs(m[0], m[1], m[2], h1, k1[0], k1[1], k1[2]);
     for (int k = 0; k < 3; k++) for (size_t p = 0; p < n; p++) t[k][p] = m[k][p] + 0.5 * dt * k1[k][p];

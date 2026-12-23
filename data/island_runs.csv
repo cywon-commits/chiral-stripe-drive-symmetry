@@ -1,0 +1,105 @@
+w_over_HD,h_over_HD,protocol,seed,n_periods,Q_final,Q_abs_max,first_Q_time_periods,V_final,end_state
+0.05,1.0,sudden x,4000,5,-0.0,0.0,nan,6.088347e-28,uniform
+0.05,1.0,sudden x,4001,5,-0.0,0.0,nan,6.085304e-28,uniform
+0.05,1.0,sudden x,4002,5,-0.0,0.0,nan,6.085227e-28,uniform
+0.05,1.0,sudden x,4003,5,-0.0,0.0,nan,6.080741e-28,uniform
+0.05,1.0,sudden along q,4000,5,0.0,0.0,nan,2.616886e-27,uniform
+0.05,1.0,sudden along q,4001,5,-0.0,0.0,nan,2.615432e-27,uniform
+0.05,1.0,sudden along q,4002,5,0.0,0.0,nan,2.616333e-27,uniform
+0.05,1.0,sudden along q,4003,5,-0.0,0.0,nan,2.61679e-27,uniform
+0.05,1.0,sudden along stripes,4000,5,0.0,0.0,nan,2.597029e-27,uniform
+0.05,1.0,sudden along stripes,4001,5,0.0,0.0,nan,2.599806e-27,uniform
+0.05,1.0,sudden along stripes,4002,5,0.0,0.0,nan,2.596987e-27,uniform
+0.05,1.0,sudden along stripes,4003,5,0.0,0.0,nan,2.599496e-27,uniform
+0.05,1.0,ramp,4000,7,-0.0,0.0,nan,6.066699e-28,uniform
+0.05,1.0,ramp,4001,7,-0.0,0.0,nan,6.066551e-28,uniform
+0.05,1.0,ramp,4002,7,-0.0,0.0,nan,6.066481e-28,uniform
+0.05,1.0,ramp,4003,7,-0.0,0.0,nan,6.067527e-28,uniform
+0.05,1.05,sudden x,4000,5,0.0,0.0,nan,7.101923e-28,uniform
+0.05,1.05,sudden x,4001,5,0.0,0.0,nan,7.101782e-28,uniform
+0.05,1.05,sudden x,4002,5,0.0,0.0,nan,7.10121e-28,uniform
+0.05,1.05,sudden x,4003,5,0.0,0.0,nan,7.101613e-28,uniform
+0.05,1.05,sudden along q,4000,5,0.0,0.0,nan,6.612833e-27,uniform
+0.05,1.05,sudden along q,4001,5,0.0,0.0,nan,6.612694e-27,uniform
+0.05,1.05,sudden along q,4002,5,0.0,0.0,nan,6.613038e-27,uniform
+0.05,1.05,sudden along q,4003,5,0.0,0.0,nan,6.612871e-27,uniform
+0.05,1.05,sudden along stripes,4000,5,-0.0,0.0,nan,6.611089e-27,uniform
+0.05,1.05,sudden along stripes,4001,5,-0.0,0.0,nan,6.610987e-27,uniform
+0.05,1.05,sudden along stripes,4002,5,-0.0,0.0,nan,6.611203e-27,uniform
+0.05,1.05,sudden along stripes,4003,5,-0.0,0.0,nan,6.61118e-27,uniform
+0.05,1.05,ramp,4000,7,0.0,0.0,nan,7.097735e-28,uniform
+0.05,1.05,ramp,4001,7,0.0,0.0,nan,7.09729e-28,uniform
+0.05,1.05,ramp,4002,7,0.0,0.0,nan,7.098289e-28,uniform
+0.05,1.05,ramp,4003,7,0.0,0.0,nan,7.097876e-28,uniform
+0.05,1.1,sudden x,4000,5,1.0,6.0,0.25000000002358297,0.06506655,Q
+0.05,1.1,sudden x,4001,5,1.0,6.0,0.25000000002358297,0.0650899,Q
+0.05,1.1,sudden x,4002,5,3.0,6.0,0.25000000002358297,0.1691054,Q
+0.05,1.1,sudden x,4003,5,-0.0,6.0,0.25000000002358297,1.336447e-28,uniform
+0.05,1.1,sudden along q,4000,5,-0.0,0.0,nan,2.406786e-27,uniform
+0.05,1.1,sudden along q,4001,5,-0.0,0.0,nan,2.409107e-27,uniform
+0.05,1.1,sudden along q,4002,5,-0.0,0.0,nan,2.407968e-27,uniform
+0.05,1.1,sudden along q,4003,5,-0.0,0.0,nan,2.407997e-27,uniform
+0.05,1.1,sudden along stripes,4000,5,0.0,0.0,nan,2.404951e-27,uniform
+0.05,1.1,sudden along stripes,4001,5,0.0,0.0,nan,2.403122e-27,uniform
+0.05,1.1,sudden along stripes,4002,5,0.0,0.0,nan,2.402901e-27,uniform
+0.05,1.1,sudden along stripes,4003,5,0.0,0.0,nan,2.402593e-27,uniform
+0.05,1.1,ramp,4000,7,-0.0,0.0,nan,1.336848e-28,uniform
+0.05,1.1,ramp,4001,7,-0.0,0.0,nan,1.336915e-28,uniform
+0.05,1.1,ramp,4002,7,-0.0,0.0,nan,1.336758e-28,uniform
+0.05,1.1,ramp,4003,7,-0.0,0.0,nan,1.336755e-28,uniform
+0.05,1.15,sudden x,4000,5,0.0,0.0,nan,5.728804e-27,uniform
+0.05,1.15,sudden x,4001,5,0.0,0.0,nan,5.728856e-27,uniform
+0.05,1.15,sudden x,4002,5,0.0,0.0,nan,5.728806e-27,uniform
+0.05,1.15,sudden x,4003,5,0.0,0.0,nan,5.728782e-27,uniform
+0.05,1.15,sudden along q,4000,5,-0.0,0.0,nan,2.417698e-27,uniform
+0.05,1.15,sudden along q,4001,5,-0.0,0.0,nan,2.41712e-27,uniform
+0.05,1.15,sudden along q,4002,5,-0.0,0.0,nan,2.417892e-27,uniform
+0.05,1.15,sudden along q,4003,5,-0.0,0.0,nan,2.417922e-27,uniform
+0.05,1.15,sudden along stripes,4000,5,0.0,0.0,nan,2.418501e-27,uniform
+0.05,1.15,sudden along stripes,4001,5,0.0,0.0,nan,2.41889e-27,uniform
+0.05,1.15,sudden along stripes,4002,5,0.0,0.0,nan,2.418498e-27,uniform
+0.05,1.15,sudden along stripes,4003,5,0.0,0.0,nan,2.418791e-27,uniform
+0.05,1.15,ramp,4000,7,0.0,0.0,nan,5.727733e-27,uniform
+0.05,1.15,ramp,4001,7,0.0,0.0,nan,5.728004e-27,uniform
+0.05,1.15,ramp,4002,7,0.0,0.0,nan,5.727697e-27,uniform
+0.05,1.15,ramp,4003,7,0.0,0.0,nan,5.727713e-27,uniform
+0.05,1.2,sudden x,4000,5,0.0,0.0,nan,2.759296e-27,uniform
+0.05,1.2,sudden x,4001,5,0.0,0.0,nan,2.759392e-27,uniform
+0.05,1.2,sudden x,4002,5,0.0,0.0,nan,2.759372e-27,uniform
+0.05,1.2,sudden x,4003,5,0.0,0.0,nan,2.759397e-27,uniform
+0.05,1.2,sudden along q,4000,5,-0.0,0.0,nan,3.610764e-27,uniform
+0.05,1.2,sudden along q,4001,5,-0.0,0.0,nan,3.610546e-27,uniform
+0.05,1.2,sudden along q,4002,5,-0.0,0.0,nan,3.610775e-27,uniform
+0.05,1.2,sudden along q,4003,5,-0.0,0.0,nan,3.610684e-27,uniform
+0.05,1.2,sudden along stripes,4000,5,0.0,0.0,nan,3.61148e-27,uniform
+0.05,1.2,sudden along stripes,4001,5,0.0,0.0,nan,3.611629e-27,uniform
+0.05,1.2,sudden along stripes,4002,5,0.0,0.0,nan,3.611322e-27,uniform
+0.05,1.2,sudden along stripes,4003,5,0.0,0.0,nan,3.611577e-27,uniform
+0.05,1.2,ramp,4000,7,0.0,0.0,nan,2.759356e-27,uniform
+0.05,1.2,ramp,4001,7,0.0,0.0,nan,2.759365e-27,uniform
+0.05,1.2,ramp,4002,7,0.0,0.0,nan,2.759318e-27,uniform
+0.05,1.2,ramp,4003,7,0.0,0.0,nan,2.759348e-27,uniform
+0.02,0.85,sudden x,4000,2,-0.0,0.0,nan,4.833154e-27,uniform
+0.02,0.85,sudden x,4001,2,-0.0,0.0,nan,4.832974e-27,uniform
+0.02,0.85,sudden x,4002,2,-0.0,0.0,nan,4.832585e-27,uniform
+0.02,0.85,sudden x,4003,2,-0.0,0.0,nan,4.833687e-27,uniform
+0.02,0.85,ramp,4000,4,0.0,0.0,nan,4.81813e-27,uniform
+0.02,0.85,ramp,4001,4,0.0,0.0,nan,4.818165e-27,uniform
+0.02,0.85,ramp,4002,4,0.0,0.0,nan,4.818159e-27,uniform
+0.02,0.85,ramp,4003,4,0.0,0.0,nan,4.818143e-27,uniform
+0.02,0.9,sudden x,4000,2,-0.0,1.0,0.25000000002358297,1.05738e-26,uniform
+0.02,0.9,sudden x,4001,2,-0.0,1.0,0.25000000002358297,1.057382e-26,uniform
+0.02,0.9,sudden x,4002,2,-0.0,0.0,nan,1.057381e-26,uniform
+0.02,0.9,sudden x,4003,2,-0.0,0.0,nan,1.057382e-26,uniform
+0.02,0.9,ramp,4000,4,0.0,0.0,nan,1.056921e-26,uniform
+0.02,0.9,ramp,4001,4,0.0,0.0,nan,1.056921e-26,uniform
+0.02,0.9,ramp,4002,4,0.0,0.0,nan,1.056921e-26,uniform
+0.02,0.9,ramp,4003,4,0.0,0.0,nan,1.056921e-26,uniform
+0.02,0.95,sudden x,4000,2,0.0,0.0,nan,3.862193e-28,uniform
+0.02,0.95,sudden x,4001,2,0.0,0.0,nan,3.862165e-28,uniform
+0.02,0.95,sudden x,4002,2,0.0,0.0,nan,3.86216e-28,uniform
+0.02,0.95,sudden x,4003,2,0.0,0.0,nan,3.862152e-28,uniform
+0.02,0.95,ramp,4000,4,0.0,0.0,nan,3.861699e-28,uniform
+0.02,0.95,ramp,4001,4,0.0,0.0,nan,3.861701e-28,uniform
+0.02,0.95,ramp,4002,4,0.0,0.0,nan,3.861666e-28,uniform
+0.02,0.95,ramp,4003,4,0.0,0.0,nan,3.861703e-28,uniform
