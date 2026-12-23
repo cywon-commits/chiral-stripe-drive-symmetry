@@ -114,3 +114,11 @@ MIT.
 
 - Minimum of h_fold over the field angle, field step 0.005 H_D: 0.715 (wavelength 16), 0.740 (32), 0.745 (64) H_D for axis stripes, at psi = 35-45 deg; extrapolation 0.7475 - 8.3 / wavelength^2, i.e. 0.747 H_D in the continuum with a resolution of 0.005 H_D (`data/fold_continuum.csv`).
 - Diagonal stripes with period L in u = x + y give the same values as axis stripes of wavelength L (0.740 for L = 32, 0.745 for L = 64): the 1D reduction is the same chain, so this is a consistency check and not an independent one. For the 2D runs (diagonal, L = 32) the fold field is 0.740 H_D.
+
+### Box-size dependence (`scripts/run_box_size.py`)
+
+- 128 x 128 box, alpha = 0.1, 2 seeds at 12 points, plus growth rates at 4 points (`data/box_size_runs.csv`, `data/box_size_floquet.csv`).
+- End states agree with the 64 x 64 box at 10 of 12 points. At (w = 0.2, h0 = 0.85 H_D) and (w = 0.5, 0.75 H_D) the larger box ends with Q where the smaller one still had stripes at 6500 time units; the first of these also turned to Q in the long 64 x 64 runs.
+- Growth rates at the same wavenumber agree between the boxes (k_s = q0/4: +18.6 against +19.3 at w = 0.5, h0 = 0.70 H_D; +13.5 against +13.5 at w = 0.2, 0.85 H_D; -1.68 against -1.67 at w = 0.2, 0.80 H_D). The longer mode k_s = q0/8 decays, so the fastest mode sits near q0/4 and the 64 x 64 box contains it.
+- Q per wavelength^2 is lower in the larger box at slow drive (0.19-0.34 against 0.42 at w = 0.05; 0.31-0.38 against 0.56 at w = 0.1) and the same at w = 0.5 H_D (0.84-1.03 against 0.95-1.00).
+- No run in the diagonal geometry has Q below 0.75 H_D; at w = 0.5 H_D the stripes are linearly unstable at 0.70 H_D but end without Q.
