@@ -154,3 +154,5 @@ MIT.
 
 ## Nonlinear origin of the slow decay after the transient maximum
 `python scripts/run_uniform_nonlinear.py` writes `uniform_nonlinear.csv`: runs from the uniform rotating state at w = 0.01 H_D, h0 = 0.3 H_D with noise 1e-4 to 1e-7, three seeds, and the exact stationary start. The excess over linear theory scales as the square of the noise amplitude; llg_drive now reads CSDS_NOISE and CSDS_N0 for init = 3.
+
+The manuscript builds with pdflatex and REVTeX 4.2 (`texlive-publishers`): run pdflatex twice in `manuscript/`. `manuscript/paper1.pdf` is the build of 2026-12-24.

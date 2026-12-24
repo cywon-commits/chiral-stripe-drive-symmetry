@@ -1,5 +1,6 @@
 % Paper I, first draft (2026-12-23). Numbers are taken from data/*.csv of this repository; the file is named at each number.
-% Open items are marked TODO. Only papers read in the original are cited.
+% Builds with pdflatex and REVTeX 4.2 (checked 2026-12-24: 7 pages, no errors). Open items are marked TODO.
+% The data/... file names in the text are draft notes and are to be removed or moved to the Supplemental Material before submission. Only papers read in the original are cited.
 \documentclass[aps,prb,twocolumn,superscriptaddress,floatfix]{revtex4-2}
 \usepackage{amsmath,amssymb,graphicx,bm}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
@@ -35,9 +36,9 @@ We give three results. (i) Selection rules for the ensemble mean of $Q$ follow f
 \subsection{Model}
 We use unit vectors $\vm_i$ on a square lattice with
 \begin{align}
-E ={}& -J\sum_{\langle ij\rangle}\vm_i\cdot\vm_j
- + D\sum_i\big[(\vm_i\times\vm_{i+\hat x})\cdot\hat y-(\vm_i\times\vm_{i+\hat y})\cdot\hat x\big]\nonumber\\
- &-\bm h(t)\cdot\sum_i\vm_i ,\label{eq:E}
+E ={}& -J\sum_{\langle ij\rangle}\vm_i\cdot\vm_j-\bm h(t)\cdot\sum_i\vm_i\nonumber\\
+ &+ D\sum_i\big[(\vm_i\times\vm_{i+\hat x})\cdot\hat y\nonumber\\
+ &\qquad\quad-(\vm_i\times\vm_{i+\hat y})\cdot\hat x\big],\label{eq:E}
 \end{align}
 whose continuum limit is $E=\int d^2r\,\{A(\nabla\vm)^2+D[m_z\nabla\!\cdot\!\vm-(\vm\cdot\nabla)m_z]-\bm h\cdot\vm\}$ with $A=J/2$ in lattice units. There is no anisotropy and no static field. Fields are measured in units of $\HD=D^2/2A$, which is $D^2/J$ on the lattice. The dynamics is
 \begin{equation}
@@ -180,9 +181,9 @@ Our boxes are periodic. With open edges the field-polarized state becomes unstab
 
 Open points are the lower edge of the band, in particular its minimum near $\omega/\alpha=5\,\HD$, the dependence of the upper edge on $\omega/\alpha$, and a closed form for $\hfold(\psi)$. The motion of single dislocations under these drives is left to a separate paper.
 
-\begin{acknowledgments}
-% TODO
-\end{acknowledgments}
+% TODO: acknowledgments
+% \begin{acknowledgments}
+% \end{acknowledgments}
 
 \begin{thebibliography}{99}
 \bibitem{Muhlbauer2009} S. M\"uhlbauer, B. Binz, F. Jonietz, C. Pfleiderer, A. Rosch, A. Neubauer, R. Georgii, and P. B\"oni, Skyrmion lattice in a chiral magnet, Science \textbf{323}, 915 (2009), \href{https://doi.org/10.1126/science.1166767}{doi:10.1126/science.1166767}.
